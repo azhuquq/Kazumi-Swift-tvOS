@@ -1,0 +1,97 @@
+# Independent tvOS app. Includes only the listed upstream business sources; no iOS views or WebKit.
+name: KazumiTV
+
+options:
+  deploymentTarget:
+    tvOS: "26.0"
+  xcodeVersion: "27.2"
+  createIntermediateGroups: true
+
+packages:
+  Fuzi:
+    url: https://github.com/cezheng/Fuzi.git
+    exactVersion: 3.1.3
+  MPVKit:
+    url: https://github.com/mpvkit/MPVKit.git
+    exactVersion: 1.1.0-n9.0.2
+
+targets:
+  KazumiTVMPVProbe:
+    type: application
+    platform: tvOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: KazumiTVMPVProbe
+        excludes:
+          - Media
+      - path: KazumiTVMPVProbe/Media
+        type: folder
+        buildPhase: resources
+      - path: ../ios/Runner/NativeApp/Features/Bangumi/Model
+      - path: ../ios/Runner/NativeApp/Features/Bangumi/Service/BangumiAPI.swift
+      - path: ../ios/Runner/NativeApp/Features/Bangumi/Service/BangumiSubjectCache.swift
+      - path: ../ios/Runner/NativeApp/Features/Bangumi/Service/AnimeSeason.swift
+      - path: ../ios/Runner/NativeApp/Features/Bangumi/Service/SearchParser.swift
+      - path: ../ios/Runner/NativeApp/Features/Timeline/TimelineCache.swift
+      - path: ../ios/Runner/NativeApp/Features/Plugins/Model
+      - path: ../ios/Runner/NativeApp/Features/Plugins/Engine
+      - path: ../ios/Runner/NativeApp/Features/Plugins/Network
+      - path: ../ios/Runner/NativeApp/Features/Plugins/Service/PluginCookieStore.swift
+      - path: ../ios/Runner/NativeApp/Features/Plugins/Service/PluginImportParser.swift
+      - path: ../ios/Runner/NativeApp/Features/Plugins/Service/KazumiRuleLink.swift
+      - path: ../ios/Runner/NativeApp/App/Support/KazumiNetworkPolicy.swift
+      - path: ../ios/Runner/NativeApp/App/Support/ProxyURL.swift
+      - path: ../ios/Runner/NativeApp/App/Support/KazumiLog.swift
+      - path: ../ios/Runner/NativeApp/App/Support/KazumiLogBuffer.swift
+      - path: ../ios/Runner/NativeApp/App/Support/KazumiAppInfo.swift
+      - path: ../ios/Runner/NativeApp/Design/SystemDateText.swift
+      - path: ../testdata/kazumi-seed-rules.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.azhu.kazumi.tv.mpvprobe
+        PRODUCT_NAME: KazumiTVMPVProbe
+        # Preserve the existing Team selected in Xcode when regenerating.
+        DEVELOPMENT_TEAM: BD7YPGG369
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Kazumi TV
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        TARGETED_DEVICE_FAMILY: "3"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    dependencies:
+      - package: Fuzi
+      - package: MPVKit
+        product: MPVKit
+
+  KazumiTVMPVPlaybackUITests:
+    type: bundle.ui-testing
+    platform: tvOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: KazumiTVMPVPlaybackUITests
+        optional: true
+    dependencies:
+      - target: KazumiTVMPVProbe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.azhu.kazumi.tv.mpvprobe.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+        TEST_TARGET_NAME: KazumiTVMPVProbe
+
+schemes:
+  KazumiTVMPVProbe:
+    build:
+      targets:
+        KazumiTVMPVProbe: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - KazumiTVMPVPlaybackUITests
+    archive:
+      config: Release

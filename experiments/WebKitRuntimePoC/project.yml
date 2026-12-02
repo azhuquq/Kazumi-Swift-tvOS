@@ -1,0 +1,34 @@
+name: WebKitRuntimePoC
+options:
+  deploymentTarget:
+    tvOS: "26.0"
+targets:
+  WebKitRuntimePoC:
+    type: application
+    platform: tvOS
+    sources:
+      - path: Sources
+    info:
+      path: .validation/Info.plist
+      properties:
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Probe
+                UISceneDelegateClassName: ProbeSceneDelegate
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.azhu.webkit.runtimepoc
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: WebKit Runtime Research
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CLANG_ENABLE_OBJC_ARC: YES
+        TARGETED_DEVICE_FAMILY: "3"
+schemes:
+  WebKitRuntimePoC:
+    build:
+      targets:
+        WebKitRuntimePoC: all
+    run:
+      config: Debug
