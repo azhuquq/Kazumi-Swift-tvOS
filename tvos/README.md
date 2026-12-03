@@ -64,17 +64,18 @@ xcrun simctl launch --terminate-running-process --console \
 
 - `KazumiTVMPVProbe/Application/TVApplication.swift`：原生电视首页、搜索、详情、海报与应用导航 / 播放呈现。
 - `Application/TVSourceViews.swift`：来源搜索、线路 / 集数、规则管理。
-- `Application/TVBusiness.swift`：tvOS 页面状态、来源搜索协调、规则持久化及静态媒体适配。
+- `Application/TVBusiness.swift`：tvOS 页面状态、来源搜索协调及规则持久化。
 - `Compatibility/UpstreamValueTypes.swift`：只保留与 iOS Controller / Store 同文件的两个原有值类型，避免引入整个 AppEnvironment 或验证码 UI；来源写在文件头。
 - `project.yml`：按文件引用原有 Bangumi API / 模型 / 缓存、SearchParser、规则模型、RuleEngine、API / XPath 策略、RuleHTTPClient、目录与导入服务；不复制 HTTP/API/XPath 业务实现，不引入 iOS 页面。
-- `Application/TVRuleDiagnostics.swift`：脱敏的阶段日志、章节协调与播放页 HTTP / 重定向适配；搜索及 XPath / API 仍调用原 RuleEngine。
+- `Application/TVRuleDiagnostics.swift`：脱敏的阶段日志与章节协调；搜索及 XPath / API 仍调用原 RuleEngine。
+- `Application/TVStaticMediaResolver.swift` / `TVMediaPageClient.swift`：静态媒体解析、受限 iframe 导航、播放页 HTTP / Redirect / 内存 Cookie 适配，见 B3.4 记录。
 - `Application/TVStyle.swift`：暗色背景、绿色强调及封面背景处理。
 - `TVPlaybackRequest.swift`、`PlaybackMVP.swift`、`TVPlayerView.swift`：独立 MPV 播放模块。C2 增加控制浮层、实际轨道与速度属性；Metal / gpu-next / Vulkan / MoltenVK 与 audiounit 初始化配置不变。
 - `../experiments/WebKitRuntimePoC/`：独立，保持暂停，不参与 App 编译。
 
 原 `PluginSearchService` 直接依赖 iOS CAPTCHA 协调，故 tvOS 协调层直接调用同一个 RuleEngine，每批最多搜索 4 个来源。原 `EpisodeMediaResolver` 使用隐藏 WebView，故此处独立适配直链及静态 HTML，不导入浏览器。
 
-静态解析检查明确的 `<video src>`、`<video><source src>`、一层 iframe，以及 JSON 字面量形式的 `player_*` 配置（只解码声明的百分号 / Base64 编码）；复用 EpisodeURL / MediaUtility，不执行任意网页 JavaScript。播放请求保留 URL、HTTP Headers（UA / Referer / 已有匹配 Cookie）、标题、集名、Start Position。静态解析中的 Cookie 来自原存储，当前没有登录 / CAPTCHA 获取它们的流程。扩展名不明确的媒体、动态播放器、复杂 iframe 链暂未覆盖；URLSession 请求仍遵循系统 ATS，不扩大网络权限。
+以下为 Track C 初期边界；当前能力已由文末 B3.4 扩充记录更新。静态解析检查明确的 `<video src>`、`<video><source src>`、一层 iframe，以及 JSON 字面量形式的 `player_*` 配置（只解码声明的百分号 / Base64 编码）；复用 EpisodeURL / MediaUtility，不执行任意网页 JavaScript。播放请求保留 URL、HTTP Headers（UA / Referer / 已有匹配 Cookie）、标题、集名、Start Position。静态解析中的 Cookie 来自原存储，当前没有登录 / CAPTCHA 获取它们的流程。扩展名不明确的媒体、动态播放器、复杂 iframe 链暂未覆盖；URLSession 请求仍遵循系统 ATS，不扩大网络权限。
 
 ## Track C2 最终验证
 
@@ -106,3 +107,12 @@ Simulator 与 generic tvOS Device SDK build 均成功；没有实体 Apple TV �
 已修復並在 tvOS 27.2 Simulator 操作驗證：Original 快速確認重入（完整請求去重與 session 專屬 controller）、原生 1×/1.5×/2× → MPV 真實變速、可辨識的 Kazumi MPV Tracks 入口、原生番劇與集數標題。速度有 MPV readback 與實際媒體時間增長證據；giriGiriLove《学生会也有洞！》01/02 有 MPV 畫面。兩種播放器 EOF、Back、Shell 背景清理及回前景再開均有紀錄。Simulator/Device arm64 SDK 最終皆 BUILD SUCCEEDED；MPV 初始化與渲染管線未改。
 
 Tracks 目前驗收入口、單音軌勾選及 Subtitle Off；多音軌／獨立字幕切換尚未驗收。精確 Native Scrubber 2→8/8→4 仍 BLOCKED，音訊待人工聽證，真機未測；**維持 Original 為產品預設**。詳見 [TrackD0 B3.3](TrackD0.md) 與 `.validation/b3-3/` 的截圖、脫敏日誌及 speed-evidence.json。沒有 Commit/Push。
+
+
+## B3.4 來源相容性
+
+已在獨立 `feature/tvos-source-compatibility` 分支盤點 App 內的 17 個規則。指定樣本目前為 **2 PASS／10 PARTIAL／5 FAIL**：giriGiriLove 2.6 回歸通過，新增 MXdm 2.4 第二條線路的實際 MPV HLS 播放；第一線 CDN HTTP 403 不算成功。搜尋／選集／取得 URL／MPV 播放分開計分，結果不代表全部番劇或線路都能播放。
+
+靜態適配新增有限播放器 URL 字面量、MacCMS 播放頁跳轉、六層上限、JSON／MIME 與保留簽名 query；播放頁 HTTP 有每次解析的記憶體 Set-Cookie jar、Referer／UA 與跨 origin 頭隔離。沒有執行任意網頁 JS，沒有改共享 iOS 規則引擎、MPV Core 或 B3.3 Router／Bridge。AGE 首線定位到 Ticket／簽章／protobuf 加解密協議，仍未取得媒體；不再以此直接斷言必須 WebKit。
+
+完整 [17 來源矩陣與根因](TrackB34.md)、[JSON 結果](SourceCompatibility.json)、[測試指令](KazumiTVSourceTests/README.md)。受控測試與 opt-in Simulator MPV 回歸已有證據；真機及人工聽音未驗收。Original 仍為預設，Shell 仍為 Experimental；本輪未 Commit／Push。

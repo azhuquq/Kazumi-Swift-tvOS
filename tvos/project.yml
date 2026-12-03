@@ -74,6 +74,21 @@ targets:
       - package: MPVKit
         product: MPVKit
 
+  KazumiTVSourceTests:
+    type: bundle.unit-test
+    platform: tvOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: KazumiTVSourceTests
+    dependencies:
+      - target: KazumiTVMPVProbe
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.azhu.kazumi.tv.mpvprobe.sourcetests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+
   KazumiTVMPVPlaybackUITests:
     type: bundle.ui-testing
     platform: tvOS
@@ -91,6 +106,24 @@ targets:
         TEST_TARGET_NAME: KazumiTVMPVProbe
 
 schemes:
+  KazumiTVSourceTests:
+    build:
+      targets:
+        KazumiTVMPVProbe: all
+        KazumiTVSourceTests: [test]
+    test:
+      targets:
+        - KazumiTVSourceTests
+  KazumiTVSourceAudit:
+    build:
+      targets:
+        KazumiTVMPVProbe: all
+        KazumiTVSourceTests: [test]
+    test:
+      environmentVariables:
+        KAZUMI_SOURCE_AUDIT: "1"
+      targets:
+        - KazumiTVSourceTests
   KazumiTVMPVProbe:
     build:
       targets:
