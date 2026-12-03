@@ -1,0 +1,47 @@
+{
+  "bundle": {
+    "CFBundleIdentifier": "dev.azhu.kazumi.tv.avkitshellprobe",
+    "CFBundleExecutable": "KazumiAVKitShellProbe",
+    "CFBundlePackageType": "APPL",
+    "CFBundleSupportedPlatforms": [
+      "AppleTVSimulator"
+    ],
+    "MinimumOSVersion": "27.2"
+  },
+  "mpvkit": {
+    "identity": "mpvkit",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/mpvkit/MPVKit.git",
+    "state": {
+      "revision": "98c3453e252922e3136422da3fbb2e341ed9edc8",
+      "version": "1.1.0-n9.0.2"
+    }
+  },
+  "matchesExistingProjectPin": true,
+  "resources": {
+    "tvos/KazumiTVMPVProbe/Media/phase1-test.mp4": {
+      "bundlePath": "phase1-test.mp4",
+      "bytes": 551985,
+      "sha256": "53569d8f7fc30fde7f25d2465d453f3c5fbaa1c8d991a185a6daf3592fe51a06"
+    },
+    "experiments/AVKitShellProbe/Media/black.mp4": {
+      "bundlePath": "Media/black.mp4",
+      "bytes": 12299,
+      "sha256": "9becee68b1bb454ec8ff05c40d507bc47eaf74a973186b059f8944f108f073ef"
+    }
+  },
+  "unchangedSharedFiles": {
+    "tvos/KazumiTVMPVProbe/PlaybackMVP.swift": {
+      "unchangedFromHEAD": true,
+      "sha256": "f59a85db836f1fbd3886b2c827f9c2dd77cd38e4ba8cfa6f88e90bc8e0220f4e"
+    },
+    "tvos/KazumiTVMPVProbe/TVPlaybackRequest.swift": {
+      "unchangedFromHEAD": true,
+      "sha256": "48733f61faf15b558d8112020595bf660d567d997bde963370180a84e6cb2b4d"
+    },
+    "tvos/project.yml": {
+      "unchangedFromHEAD": true,
+      "sha256": "8d284690308a1149557589d52fa12a03bbb69577315b6b6a21ce9d378223d2ca"
+    }
+  }
+}

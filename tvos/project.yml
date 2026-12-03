@@ -27,6 +27,14 @@ targets:
       - path: KazumiTVMPVProbe/Media
         type: folder
         buildPhase: resources
+      - path: ../experiments/AVKitShellProbe/Sources/AVKitMPVBridge.swift
+      - path: ../experiments/AVKitShellProbe/Sources/ShellMPVAdapter.swift
+      - path: ../experiments/AVKitShellProbe/Sources/ShellPlaybackRequest.swift
+      - path: ../experiments/AVKitShellProbe/Sources/ShadowTimeline.swift
+      - path: ../experiments/AVKitShellProbe/Sources/ShellFeaturePlayer.swift
+      # Black Shadow resource only; real media remains exclusively in MPV.
+      - path: ../experiments/AVKitShellProbe/Media/black.mp4
+        buildPhase: resources
       - path: ../ios/Runner/NativeApp/Features/Bangumi/Model
       - path: ../ios/Runner/NativeApp/Features/Bangumi/Service/BangumiAPI.swift
       - path: ../ios/Runner/NativeApp/Features/Bangumi/Service/BangumiSubjectCache.swift

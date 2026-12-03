@@ -14,6 +14,24 @@
 
 本阶段无收藏 / 历史 / 登录 / 自动连播。未引入 WebKit Runtime、验证码或私有 API。需要浏览器脚本、CAPTCHA 或网页登录的来源会保留条目信息并显示错误 / 不支持提示；安装规则本身不保证站点可播放。
 
+## B3.1 两种播放器呈现方式
+
+“设置 → Developer Tools → Player Presentation”可选择 **Original Player** 或 **AVKit Shell (Experimental)**。默认仍为 Original；设置只影响下一次开片，播放途中不会切换。集数页、本地测试影片及工具页网络影片均进入同一个 Presentation Router。
+
+两者均只用 MPVKit 播放真实媒体。Shell 的 AVPlayer 只读取 Bundle 黑片，按 MPV duration 创建静音 Shadow Timeline；VOD 使用 AVKit 控制列，Live／未知时长使用独立 Focus 控制，音轨／字幕仍交给 MPV。URL、Headers、Cookie、标题、番剧名、集名、Start Position 和 isLive 经 TVPlaybackRequest 保留；已知 Live 需调用方明确提供标记，当前规则解析器没有新增直播识别。
+
+Router 在新 Session 前停止旧引擎，等待旧全屏界面完成关闭后才打开排队的新请求。Back／背景／完整播放结束会停止并返回原页面；前景恢复不自动重建 Core。Original 的既有控制界面保持原样，EOF 返回只由 Router 管理。没有新增自动连播。
+
+**本轮只有正式 App 的 Simulator SDK 与 Device SDK 编译通过，没有安装、启动、Remote、网络播放或真机验证。** B1.1 Native Scrubber 2→8／8→4 仍 BLOCKED，Shell 仍为 Experimental。Now Playing 完整隔离未解决；PiP／AirPlay 不支持。不得把编译通过当作播放通过。
+
+工程按文件引用 `../experiments/AVKitShellProbe/Sources/` 的五个 Shell 元件，不包含实验 main.m、Scene 或相容性替身。黑片按资源引用进入 Bundle 根目录，原 Media 目录不变。修改与生命周期细节、编译命令／日誌见 [TrackD0 B3.1](TrackD0.md)。
+
+### B3.2 Runtime Acceptance
+
+正式 B3.1 成品已安装到 tvOS 27.2 Simulator 实际操作。本地影片在两种播放器均有 MPV 画面；Original 暂停／继续、后退 Seek、普通双向切换、Shell 背景清理与回前景不开片有证据。音讯仍待人工听证。
+
+**不具备将 Shell 切为正式默认的条件。** 发现快速确认后的 Stopped 状态、1.5× 选择流程未达到实际变速、预期 MPV Audio／Subtitles 菜单未出现等问题，未修改程式来让测试通过。精确 Native Scrubber 2→8／8→4 仍 BLOCKED；按阶段门槛未测试网络 HLS、Headers／Cookie、缓冲、Live 或多轨字幕。具体 PASS／FAIL／BLOCKED／NOT TESTED、复现与修复建议见 [TrackD0 B3.2](TrackD0.md)；原始日志和截图在 `.validation/b3-2/`。B3.1 上文“没有启动”的说明是历史阶段，不代表本轮结果。
+
 ## 编译
 
 最低 tvOS 26.0；本机使用 Xcode 27.2（27B52）、XcodeGen 2.49.0、tvOS 27.2 SDK 与 arm64 Simulator。
@@ -81,3 +99,10 @@ Simulator 与 generic tvOS Device SDK build 均成功；没有实体 Apple TV �
 `KazumiTVMPVProbe/Media/phase1-test.mp4` 是原有 AVFoundation 生成的 12 秒 1280×720 / 30 FPS H.264 + AAC mono 48 kHz 测试图与交替音，未重新生成。SHA-256：`53569d8f7fc30fde7f25d2465d453f3c5fbaa1c8d991a185a6daf3592fe51a06`。生成器 `Tools/GenerateTestMedia.swift` 保留，拒绝覆写已有文件。
 
 资源目录必须保持 `Media/`；App 根目录放 `Resources/` 曾导致 Foundation Bundle 布局误判、安装报 Missing bundle ID，修复过程保存在 [Track B 报告](../docs/tvos/track-b-phase1-mpv-playback.md)。生成工程、DerivedData、截图及日志由 `.gitignore` 排除。已有 UI 测试 Target 保留，本轮未扩展或执行自动化测试框架。
+
+
+### B3.3 Targeted Runtime Bugfix
+
+已修復並在 tvOS 27.2 Simulator 操作驗證：Original 快速確認重入（完整請求去重與 session 專屬 controller）、原生 1×/1.5×/2× → MPV 真實變速、可辨識的 Kazumi MPV Tracks 入口、原生番劇與集數標題。速度有 MPV readback 與實際媒體時間增長證據；giriGiriLove《学生会也有洞！》01/02 有 MPV 畫面。兩種播放器 EOF、Back、Shell 背景清理及回前景再開均有紀錄。Simulator/Device arm64 SDK 最終皆 BUILD SUCCEEDED；MPV 初始化與渲染管線未改。
+
+Tracks 目前驗收入口、單音軌勾選及 Subtitle Off；多音軌／獨立字幕切換尚未驗收。精確 Native Scrubber 2→8/8→4 仍 BLOCKED，音訊待人工聽證，真機未測；**維持 Original 為產品預設**。詳見 [TrackD0 B3.3](TrackD0.md) 與 `.validation/b3-3/` 的截圖、脫敏日誌及 speed-evidence.json。沒有 Commit/Push。

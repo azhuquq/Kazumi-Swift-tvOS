@@ -1,0 +1,95 @@
+1: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+391: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+459: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+460: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+850: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+915: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+939: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+940: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+1330: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+1398: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+1399: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+1687: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+1791: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+1861: MPV_PLAYBACK CONTROL toggle-pause
+1873: MPV_PLAYBACK CONTROL seek -10
+1885: MPV_PLAYBACK CONTROL toggle-pause
+1914: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+1916: 2026-12-03 15:06:56.255 KazumiTVMPVProbe[15749:203806] B1 BRIDGE created; observations=3 timer=1; MPV authoritative
+1917: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+2205: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+2208: 2026-12-03 15:06:56.460 KazumiTVMPVProbe[15749:203806] B2 SHADOW local black only duration=12.000 audioTracks=0
+2377: 2026-12-03 15:06:56.658 KazumiTVMPVProbe[15749:203806] B1 RATE source=bridge old=0.00 new=1.00 suppressed=1
+2380: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+2392: 2026-12-03 15:07:06.457 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=10.100 shadow=9.914 drift=-0.186 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 commands=0 suppressed=1
+2403: 2026-12-03 15:07:08.492 KazumiTVMPVProbe[15749:203806] B1 CLEANUP observations=0 timer=0 pending=0 commands=0 suppressed=1
+2407: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+2409: 2026-12-03 15:07:08.529 KazumiTVMPVProbe[15749:203806] B2 shell stopped; task/observers/core/layer released in order
+2410: 2026-12-03 15:07:08.529 KazumiTVMPVProbe[15749:203806] B1 BRIDGE deinit
+2412: 2026-12-03 15:07:32.267 KazumiTVMPVProbe[15749:203806] B1 BRIDGE created; observations=3 timer=1; MPV authoritative
+2413: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+2704: 2026-12-03 15:07:32.475 KazumiTVMPVProbe[15749:203806] B2 SHADOW local black only duration=12.000 audioTracks=0
+2809: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+2874: 2026-12-03 15:07:32.668 KazumiTVMPVProbe[15749:203806] B1 RATE source=bridge old=0.00 new=1.00 suppressed=1
+2877: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+2879: 2026-12-03 15:07:33.332 KazumiTVMPVProbe[15749:203806] B1 RATE source=external old=1.00 new=0.00 mpvTime=0.933 mpvPause=0 pending=none
+2894: 2026-12-03 15:07:42.468 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=0.933 shadow=0.774 drift=-0.159 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=1 suppressed=1
+2906: 2026-12-03 15:07:52.468 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=0.933 shadow=0.774 drift=-0.159 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=1 suppressed=1
+2918: 2026-12-03 15:08:02.468 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=0.933 shadow=0.774 drift=-0.159 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=1 suppressed=1
+2926: 2026-12-03 15:08:09.563 KazumiTVMPVProbe[15749:203806] B1 RATE source=external old=0.00 new=1.00 mpvTime=0.933 mpvPause=1 pending=none
+2936: 2026-12-03 15:08:12.468 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=3.833 shadow=3.678 drift=-0.155 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 commands=2 suppressed=1
+2953: 2026-12-03 15:08:20.680 KazumiTVMPVProbe[15749:203806] B1 CLEANUP observations=0 timer=0 pending=0 commands=2 suppressed=1
+2957: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+2959: 2026-12-03 15:08:20.707 KazumiTVMPVProbe[15749:203806] B2 shell stopped; task/observers/core/layer released in order
+2960: 2026-12-03 15:08:20.707 KazumiTVMPVProbe[15749:203806] B1 BRIDGE deinit
+2962: 2026-12-03 15:09:25.223 KazumiTVMPVProbe[15749:203806] B1 BRIDGE created; observations=3 timer=1; MPV authoritative
+2963: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+3254: 2026-12-03 15:09:25.428 KazumiTVMPVProbe[15749:203806] B2 SHADOW local black only duration=12.000 audioTracks=0
+3359: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+3424: 2026-12-03 15:09:25.625 KazumiTVMPVProbe[15749:203806] B1 RATE source=bridge old=0.00 new=1.00 suppressed=1
+3427: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+3429: 2026-12-03 15:09:26.263 KazumiTVMPVProbe[15749:203806] B1 RATE source=external old=1.00 new=0.00 mpvTime=0.967 mpvPause=0 pending=none
+3444: 2026-12-03 15:09:35.423 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=0.967 shadow=0.752 drift=-0.215 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=1 suppressed=1
+3456: 2026-12-03 15:09:45.424 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=0.967 shadow=0.752 drift=-0.215 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=1 suppressed=1
+3468: 2026-12-03 15:09:55.424 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=0.967 shadow=0.752 drift=-0.215 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=1 suppressed=1
+3469: 2026-12-03 15:09:55.664 KazumiTVMPVProbe[15749:203806] B1 CLEANUP observations=0 timer=0 pending=0 commands=1 suppressed=1
+3470: 2026-12-03 15:09:55.664 KazumiTVMPVProbe[15749:203806] B1 BRIDGE deinit
+3474: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+3476: 2026-12-03 15:09:55.676 KazumiTVMPVProbe[15749:203806] B2 shell stopped; task/observers/core/layer released in order
+3478: 2026-12-03 15:09:56.536 KazumiTVMPVProbe[15749:203806] B1 BRIDGE created; observations=3 timer=1; MPV authoritative
+3479: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+3767: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+3770: 2026-12-03 15:09:56.741 KazumiTVMPVProbe[15749:203806] B2 SHADOW local black only duration=12.000 audioTracks=0
+3939: 2026-12-03 15:09:56.938 KazumiTVMPVProbe[15749:203806] B1 RATE source=bridge old=0.00 new=1.00 suppressed=1
+3942: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+3954: 2026-12-03 15:10:06.737 KazumiTVMPVProbe[15749:203806] B1 STATE mpv=10.100 shadow=9.916 drift=-0.184 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 commands=0 suppressed=1
+3965: 2026-12-03 15:10:08.765 KazumiTVMPVProbe[15749:203806] B1 CLEANUP observations=0 timer=0 pending=0 commands=0 suppressed=1
+3969: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+3971: 2026-12-03 15:10:08.808 KazumiTVMPVProbe[15749:203806] B2 shell stopped; task/observers/core/layer released in order
+3972: 2026-12-03 15:10:08.808 KazumiTVMPVProbe[15749:203806] B1 BRIDGE deinit
+3974: 2026-12-03 15:10:35.316 KazumiTVMPVProbe[15749:203806] B1 BRIDGE created; observations=3 timer=1; MPV authoritative
+3975: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+4263: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+4266: 2026-12-03 15:10:35.519 KazumiTVMPVProbe[15749:203806] B2 SHADOW local black only duration=12.000 audioTracks=0
+4435: 2026-12-03 15:10:35.717 KazumiTVMPVProbe[15749:203806] B1 RATE source=bridge old=0.00 new=1.00 suppressed=1
+4438: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+4440: 2026-12-03 15:10:36.727 KazumiTVMPVProbe[15749:203806] B1 RATE source=external old=1.00 new=0.00 mpvTime=1.300 mpvPause=0 pending=none
+4446: 2026-12-03 15:10:37.821 KazumiTVMPVProbe[15749:203806] B1 CLEANUP observations=0 timer=0 pending=0 commands=1 suppressed=1
+4447: 2026-12-03 15:10:37.822 KazumiTVMPVProbe[15749:203806] B1 BRIDGE deinit
+4451: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+4453: 2026-12-03 15:10:37.836 KazumiTVMPVProbe[15749:203806] B2 shell stopped; task/observers/core/layer released in order
+4455: 2026-12-03 15:11:21.097 KazumiTVMPVProbe[15749:203806] B1 BRIDGE created; observations=3 timer=1; MPV authoritative
+4456: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+4747: 2026-12-03 15:11:21.303 KazumiTVMPVProbe[15749:203806] B2 SHADOW local black only duration=12.000 audioTracks=0
+4852: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+4916: 2026-12-03 15:11:21.498 KazumiTVMPVProbe[15749:203806] B1 RATE source=bridge old=0.00 new=1.00 suppressed=1
+4919: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+4921: 2026-12-03 15:11:22.132 KazumiTVMPVProbe[15749:203806] B1 RATE source=external old=1.00 new=0.00 mpvTime=0.933 mpvPause=0 pending=none
+4932: 2026-12-03 15:11:28.246 KazumiTVMPVProbe[15749:203806] B1 CLEANUP observations=0 timer=0 pending=0 commands=1 suppressed=1
+4933: 2026-12-03 15:11:28.246 KazumiTVMPVProbe[15749:203806] B1 BRIDGE deinit
+4937: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+4939: 2026-12-03 15:11:28.260 KazumiTVMPVProbe[15749:203806] B2 shell stopped; task/observers/core/layer released in order
+4940: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+5330: MPV_PLAYBACK FIRST_FRAME_EQUIVALENT playback-restart + vo-configured + video-params; vo=gpu-next ao=audiounit
+5331: MPV_PLAYBACK TRACKS audio=1 subtitles=0
+5411: MPV_PLAYBACK DESTROYED core; Metal layer may now detach

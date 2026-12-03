@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-03T12:13:08.785730+08:00",
+  "resultA": "BLOCKED",
+  "resultB": "BLOCKED",
+  "pausePreservationAcceptance": "FAIL (not verified; no UI seek submitted)",
+  "uiSeekSubmissions": 0,
+  "appLaunchedByThisRun": false,
+  "b1ChecksInvokedByThisRun": false,
+  "codeChanges": false,
+  "sourceSHA256": {
+    "experiments/AVKitShellProbe/Sources/AVKitMPVBridge.swift": "beece4d645a3be8ca579ada8dc4f4962d3385486eab8332e38ef96a4e2b28718",
+    "experiments/AVKitShellProbe/Sources/ShellMPVAdapter.swift": "5121916a22ae670a20ca85830d1d9bec5c4a4168e8fe8a197478f63b381d6b4b",
+    "experiments/AVKitShellProbe/Sources/main.m": "23beef11b9c2e96c6e3ee0b9b5cb6d7c69866015c0ba0cb2c4b5d15161cf2251",
+    "tvos/KazumiTVMPVProbe/PlaybackMVP.swift": "5092ad30f449fa98c0b9985ff2ae17d77a710187bf0e5e1c81ece948cd53a599"
+  },
+  "screenshot": {
+    "source": "/Users/azhu/Desktop/Screenshot Apple TV 4K (4th generation) 03-12-2026 at 12.10.11 PM.png",
+    "copy": "experiments/AVKitShellProbe/Results/b1-1-initial-simulator.png",
+    "sha256": "113ff5500d142ab7bbc976d4561e8c6dba719d830df3d4075a1159692df5662e",
+    "meaning": "Initial Simulator app-switcher/system screen, not player at 2 seconds"
+  },
+  "uiMovedScreenshot": null,
+  "postSeekScreenshot": null,
+  "nativeDelegateTarget": null,
+  "mpvReadbackAfterUISeek": null,
+  "seekGenerationAfterUISeek": null,
+  "ackAfterUISeek": null
+}

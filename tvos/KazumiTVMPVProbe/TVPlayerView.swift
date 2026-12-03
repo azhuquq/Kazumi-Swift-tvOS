@@ -78,7 +78,7 @@ struct TVPlayerView: View {
         .sheet(isPresented: $options) { TVPlaybackOptions(session: session) }
         .onChange(of: options) { _, value in if !value { reveal() } }
         .onAppear { focus = "surface" }
-        .onDisappear { hideTask?.cancel(); session.stop() }
+        .onDisappear { hideTask?.cancel(); session.stop(reason: "Original.onDisappear") }
     }
     private func playerButton(_ title: String, _ image: String, _ key: String, action: @escaping () -> Void) -> some View {
         Button { action(); if key != "exit" && key != "options" { scheduleHide() } } label: {
@@ -141,6 +141,7 @@ private struct TVPlaybackOptions: View {
 }
 
 struct PlaybackHome: View {
+    var presentRequest: ((TVPlaybackRequest) -> Void)? = nil
     @State private var session = TVMPVPlaybackController()
     @State private var showingPlayer = false
     @State private var showingCore = false
@@ -159,6 +160,7 @@ struct PlaybackHome: View {
         play(TVPlaybackRequest(url: url, title: "Kazumi TV Test Pattern", episodeName: "Local MP4 · 12 seconds"))
     }
     private func play(_ request: TVPlaybackRequest) {
+        if let presentRequest { presentRequest(request); return }
         activeRequest = request
         session.prepare(request)
         showingPlayer = true
@@ -194,7 +196,7 @@ struct PlaybackHome: View {
             }
         }
         .task {
-            guard ProcessInfo.processInfo.arguments.contains("--playback-self-test") else { return }
+            guard presentRequest == nil, ProcessInfo.processInfo.arguments.contains("--playback-self-test") else { return }
             var passed = true
             for cycle in 1...3 {
                 enter()
@@ -216,9 +218,9 @@ struct PlaybackHome: View {
             testResult = passed ? "Self-test passed (3 cycles)" : "Self-test failed; inspect logs"
             session.log("SELF_TEST_COMPLETE passed=\(passed)")
         }
-        .onDisappear { session.stop() }
+        .onDisappear { if presentRequest == nil { session.stop() } }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { leave() }
+            if phase == .background, presentRequest == nil { leave() }
         }
     }
 }

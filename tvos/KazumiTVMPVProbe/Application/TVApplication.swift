@@ -1,14 +1,8 @@
 import SwiftUI
 
-private struct TVNowPlaying: Identifiable {
-    let id = UUID()
-    let request: TVPlaybackRequest
-}
-
 struct KazumiTVRoot: View {
     @State private var rules = TVRulesStore()
-    @State private var session = TVMPVPlaybackController()
-    @State private var movie: TVNowPlaying?
+    @State private var playerRouter = TVPlayerPresentationRouter()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -17,19 +11,23 @@ struct KazumiTVRoot: View {
         }
         .preferredColorScheme(.dark)
         .tint(TVStyle.accent)
-        .fullScreenCover(item: $movie, onDismiss: { session.stop() }) { item in
-            TVPlayerView(session: session, request: item.request) {
-                session.stop()
-                movie = nil
-            }
+        .fullScreenCover(item: Binding(get: { playerRouter.presented }, set: { value in
+            if value == nil { playerRouter.dismiss() }
+        }), onDismiss: { playerRouter.didDismiss() }) { item in
+            TVPlayerPresentationView(item: item, router: playerRouter)
         }
+        .alert("无法打开播放器", isPresented: Binding(get: { playerRouter.error != nil }, set: { if !$0 { playerRouter.error = nil } })) {
+            Button("确定") { playerRouter.error = nil }
+        } message: { Text(playerRouter.error ?? "") }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { session.stop(); movie = nil }
+            NSLog("B33 scenePhase=%@", String(describing: phase))
+            if phase == .background { playerRouter.dismiss(discardPending: true) }
         }
     }
     private func play(_ request: TVPlaybackRequest) {
-        session.prepare(request)
-        movie = TVNowPlaying(request: request)
+        // A resolver completing after backgrounding must not reopen playback.
+        guard scenePhase == .active else { return }
+        playerRouter.open(request)
     }
 }
 
@@ -92,6 +90,7 @@ struct TVHomeView: View {
 }
 
 struct TVSettingsView: View {
+    @AppStorage(TVPlayerPresentationStyle.preferenceKey) private var playerStyle = TVPlayerPresentationStyle.original.rawValue
     let rules: TVRulesStore
     let play: (TVPlaybackRequest) -> Void
     var body: some View {
@@ -101,10 +100,17 @@ struct TVSettingsView: View {
             NavigationLink("Developer Tools") {
                 VStack(alignment: .leading, spacing: 36) {
                     Text("Developer Tools").font(.largeTitle.bold())
+                    Picker("Player Presentation", selection: $playerStyle) {
+                        ForEach(TVPlayerPresentationStyle.allCases) { style in
+                            Text(style.title).tag(style.rawValue)
+                        }
+                    }
+                    Text("默认 Original Player；选择仅影响下一次开片。Experimental 尚未完成操作验收。")
+                        .font(.callout).foregroundStyle(.secondary)
                     if let url = Bundle.main.url(forResource: "phase1-test", withExtension: "mp4", subdirectory: "Media") {
                         Button("播放本地测试影片") { play(TVPlaybackRequest(url: url, title: "Kazumi TV", episodeName: "本地测试影片")) }
                     }
-                    NavigationLink("播放器与 Core 工具") { PlaybackHome() }
+                    NavigationLink("播放器与 Core 工具") { PlaybackHome(presentRequest: play) }
                 }.padding(80)
             }
             Text("Kazumi TV · MPVKit\n需要网页脚本、登录或验证码的来源有独立能力边界。").font(.callout).foregroundStyle(.secondary)

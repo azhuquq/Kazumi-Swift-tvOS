@@ -1,0 +1,107 @@
+[
+  {
+    "requestedRate": 1,
+    "samples": [
+      {
+        "mpvStart": 2.065,
+        "mpvEnd": 4.067,
+        "wallSeconds": 2.0,
+        "observedRate": 1.001
+      },
+      {
+        "mpvStart": 4.067,
+        "mpvEnd": 6.069,
+        "wallSeconds": 2.0,
+        "observedRate": 1.001
+      },
+      {
+        "mpvStart": 8.405,
+        "mpvEnd": 10.407,
+        "wallSeconds": 2.0,
+        "observedRate": 1.001
+      },
+      {
+        "mpvStart": 10.407,
+        "mpvEnd": 12.409,
+        "wallSeconds": 2.0,
+        "observedRate": 1.001
+      },
+      {
+        "mpvStart": 65.462,
+        "mpvEnd": 67.464,
+        "wallSeconds": 2.0,
+        "observedRate": 1.001
+      }
+    ]
+  },
+  {
+    "requestedRate": 1.5,
+    "samples": [
+      {
+        "mpvStart": 14.619,
+        "mpvEnd": 17.622,
+        "wallSeconds": 2.0,
+        "observedRate": 1.502
+      },
+      {
+        "mpvStart": 17.622,
+        "mpvEnd": 20.667,
+        "wallSeconds": 2.034,
+        "observedRate": 1.497
+      },
+      {
+        "mpvStart": 20.667,
+        "mpvEnd": 23.628,
+        "wallSeconds": 1.966,
+        "observedRate": 1.506
+      },
+      {
+        "mpvStart": 23.628,
+        "mpvEnd": 26.631,
+        "wallSeconds": 2.0,
+        "observedRate": 1.502
+      },
+      {
+        "mpvStart": 26.631,
+        "mpvEnd": 29.634,
+        "wallSeconds": 2.0,
+        "observedRate": 1.502
+      }
+    ]
+  },
+  {
+    "requestedRate": 2,
+    "samples": [
+      {
+        "mpvStart": 42.48,
+        "mpvEnd": 46.484,
+        "wallSeconds": 2.001,
+        "observedRate": 2.001
+      },
+      {
+        "mpvStart": 46.484,
+        "mpvEnd": 50.488,
+        "wallSeconds": 1.999,
+        "observedRate": 2.003
+      },
+      {
+        "mpvStart": 50.488,
+        "mpvEnd": 54.492,
+        "wallSeconds": 2.0,
+        "observedRate": 2.002
+      },
+      {
+        "mpvStart": 54.492,
+        "mpvEnd": 58.496,
+        "wallSeconds": 2.001,
+        "observedRate": 2.001
+      },
+      {
+        "mpvStart": 58.496,
+        "mpvEnd": 62.5,
+        "wallSeconds": 1.999,
+        "observedRate": 2.003
+      }
+    ]
+  }
+]

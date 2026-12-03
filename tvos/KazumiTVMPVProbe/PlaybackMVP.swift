@@ -164,6 +164,34 @@ final class TVMPVPlaybackController {
         catch { log("CONTROL FAILED \(error)") }
     }
 
+    // Explicit controls/readback for the isolated AVKit shell. Initialization, VO and
+    // teardown are deliberately unchanged; these also avoid toggle/readback races.
+    func setPaused(_ value: Bool) throws {
+        guard handle != nil else { throw NSError(domain: "MPV", code: -1) }
+        try command(["set", "pause", value ? "yes" : "no"])
+        log("BRIDGE set-pause=\(value)")
+    }
+
+    func seekAbsolute(_ seconds: Double) throws {
+        guard handle != nil, seconds.isFinite else { throw NSError(domain: "MPV", code: -1) }
+        try command(["seek", String(max(0, seconds)), "absolute+exact"])
+        log("BRIDGE absolute-seek=\(seconds)")
+    }
+
+    var bridgeState: TVMPVBridgeState {
+        TVMPVBridgeState(ready: handle != nil && videoReady && !failed,
+                         time: number("time-pos"), duration: number("duration"),
+                         paused: flag("pause"), seeking: flag("seeking"),
+                         buffering: flag("paused-for-cache"), eof: flag("eof-reached"),
+                         seekable: flag("seekable"), rate: number("speed"),
+                         error: failed ? status : nil)
+    }
+
+    func setBridgeRate(_ value: Double) throws {
+        guard handle != nil, value.isFinite, (0.5...2).contains(value) else { throw NSError(domain: "MPV", code: -1) }
+        try command(["set", "speed", String(value)])
+    }
+
     func setSpeed(_ value: Double) {
         guard handle != nil, supportsSpeed, (0.5...2).contains(value) else { return }
         do { try command(["set", "speed", String(value)]); speed = number("speed"); controlError = nil; log("CONTROL speed=\(speed)") }
@@ -295,7 +323,11 @@ final class TVMPVPlaybackController {
         }
     }
 
-    func stop() {
+    var diagnosticSessionID = UUID()
+
+    func stop(reason: String = "unspecified") {
+        log("STOP session=\(diagnosticSessionID) reason=\(reason) hasCore=\(handle != nil)")
+        guard handle != nil || request != nil else { return }
         timer?.invalidate()
         timer = nil
         request = nil
@@ -309,6 +341,19 @@ final class TVMPVPlaybackController {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         status = "Stopped"
     }
+}
+
+struct TVMPVBridgeState {
+    let ready: Bool
+    let time: Double
+    let duration: Double
+    let paused: Bool
+    let seeking: Bool
+    let buffering: Bool
+    let eof: Bool
+    let seekable: Bool
+    let rate: Double
+    let error: String?
 }
 
 final class PlaybackMetalView: UIView {

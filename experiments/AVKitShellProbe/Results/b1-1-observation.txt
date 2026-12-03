@@ -1,0 +1,20 @@
+B1.1 observation — 2026-12-03, tvOS 27.2 Simulator
+Existing B1 build retained. No xcodegen, xcodebuild, install, launch, or --b1-checks invoked.
+No direct Bridge/MPV seek call. No directional Remote input. UI seek submissions: 0.
+
+Observed Device Hub compact and expanded controls:
+Back; Play/Pause; Home; Screenshot; Record; Select; Up; Down; Left; Right.
+Expanded toolbar: Capture Keyboard; Resize mode (disabled); Zoom controls; Switch to compact window; More Actions.
+No identifiable Siri Remote touchpad or Remote touch-drag input was exposed in the inspected UI.
+Controls menu: Home / Lock / Siri / App Switcher / Shake / Action Button / Screenshot / Record Screen (disabled at observation).
+Compact More menu: Shut Down / Force Shut Down / Restart / Show in Finder / Rename / CarPlay Simulator (disabled) / Reset Content and Settings / Remove.
+Only menus were inspected, canceled, and the existing Show in Device Hub control expanded. None of the shutdown/reset/remove entries were activated.
+One stale menu index failed with -10005; a fresh AX snapshot and the menu's public Cancel action closed it. No seek resulted.
+A screenshot was taken using Device Hub Screenshot. Initial display was the system app switcher, not a paused MPV player.
+Inspection stopped once no genuine Remote touch surface was available. Generic mouse dragging over the TV image was not attempted or treated as Remote touch.
+
+A 2→8: BLOCKED (Remote touch input unavailable in the current exposed interface).
+B 8→4: BLOCKED (same limitation; A not performed).
+Pause preservation: FAIL as an acceptance check not completed; no observed pause regression is asserted.
+No moved/post-seek screenshot, delegate target, MPV post-seek time, generation or ACK exists for B1.1.
+Earlier b1-final-runtime.txt contains pre-existing --b1-checks and Remote activity; none is counted as a B1.1 UI PASS.

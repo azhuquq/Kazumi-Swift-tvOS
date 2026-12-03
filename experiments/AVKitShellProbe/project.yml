@@ -1,0 +1,51 @@
+name: KazumiAVKitShellProbe
+options:
+  deploymentTarget:
+    tvOS: "27.2"
+packages:
+  MPVKit:
+    url: https://github.com/mpvkit/MPVKit.git
+    exactVersion: 1.1.0-n9.0.2
+targets:
+  KazumiAVKitShellProbe:
+    type: application
+    platform: tvOS
+    info:
+      path: .validation/Info.plist
+      properties:
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Shell
+                UISceneDelegateClassName: ShellSceneDelegate
+    sources:
+      - path: Sources
+      # Read-only reuse of the already validated tvOS player; no main-app UI/business sources.
+      - path: ../../tvos/KazumiTVMPVProbe/PlaybackMVP.swift
+      - path: ../../tvos/KazumiTVMPVProbe/TVPlaybackRequest.swift
+      - path: ../../tvos/KazumiTVMPVProbe/Media/phase1-test.mp4
+        buildPhase: resources
+      - path: Media
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.azhu.kazumi.tv.avkitshellprobe
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: AVKit Shell B0
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CLANG_ENABLE_OBJC_ARC: YES
+        TARGETED_DEVICE_FAMILY: "3"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+    dependencies:
+      - package: MPVKit
+        product: MPVKit
+schemes:
+  KazumiAVKitShellProbe:
+    build:
+      targets:
+        KazumiAVKitShellProbe: all
+    run:
+      config: Debug

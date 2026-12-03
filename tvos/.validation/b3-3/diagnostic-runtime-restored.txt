@@ -1,0 +1,19 @@
+2026-12-03 15:37:59.785 KazumiTVMPVProbe[20262:298010] B33 scenePhase=active
+2026-12-03 15:38:31.718 KazumiTVMPVProbe[20262:298010] B33 ROUTER open request=none session=none opens=1 dismissing=0
+MPV_PLAYBACK STOP session=888AC967-F2BE-435A-92F4-AFDB40F1949D reason=Router.stopEngines hasCore=false
+MPV_PLAYBACK STOP session=888AC967-F2BE-435A-92F4-AFDB40F1949D reason=unspecified hasCore=false
+2026-12-03 15:38:31.772 KazumiTVMPVProbe[20262:298010] B33 ROUTER prepare request=1904957A-26A1-4C80-9E89-00EB760F4494 session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 opens=1 dismissing=0
+MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+2026-12-03 15:38:31.818 KazumiTVMPVProbe[20262:298010] B33 ROUTER open request=1904957A-26A1-4C80-9E89-00EB760F4494 session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 opens=2 dismissing=0
+2026-12-03 15:38:31.818 KazumiTVMPVProbe[20262:298010] B33 ROUTER dismiss callerID=binding request=1904957A-26A1-4C80-9E89-00EB760F4494 session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 opens=2 dismissing=0
+MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=true
+MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+2026-12-03 15:38:32.884 KazumiTVMPVProbe[20262:298010] B33 ROUTER dismiss callerID=binding request=none session=none opens=2 dismissing=1
+MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=false
+2026-12-03 15:38:32.886 KazumiTVMPVProbe[20262:298010] B33 ROUTER cover.onDismiss request=none session=none opens=2 dismissing=1
+MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=false
+MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=false
+MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=unspecified hasCore=false
+2026-12-03 15:38:32.887 KazumiTVMPVProbe[20262:298010] B33 ROUTER prepare request=724D2FCA-9069-4563-AE61-F67DA7B7F858 session=F6900199-5E65-405C-A95D-88E633CCD124 opens=2 dismissing=0
+MPV_PLAYBACK STOP session=F6900199-5E65-405C-A95D-88E633CCD124 reason=Original.onDisappear hasCore=false
+dev.azhu.kazumi.tv.mpvprobe: 20262

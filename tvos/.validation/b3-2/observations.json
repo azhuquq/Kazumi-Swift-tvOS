@@ -1,0 +1,13 @@
+{
+  "sourceFilesChanged": [],
+  "coreCreates": 11,
+  "coreDestroys": 11,
+  "logObservedPeakCores": 1,
+  "logObservedRemainingCores": 0,
+  "shellBridgeCreates": 6,
+  "shellBridgeDeinits": 6,
+  "finalPresentationPreference": "avkitShell",
+  "mpvSpeed15CommandPresent": false,
+  "mpvSpeed2CommandPresent": false,
+  "nativeSeekRequests": []
+}

@@ -1,0 +1,31 @@
+PRE-EXISTING CONTEXT ONLY — not B1.1 UI evidence. Captured without running tests.
+2026-12-03 12:09:26.461 KazumiAVKitShellProbe[15303:2240060] D0 observation rate=0 time=2.413 error=(null)
+2026-12-03 12:09:26.462 KazumiAVKitShellProbe[15303:2240060] B1 RATE source=external old=1.00 new=0.00 mpvTime=2.433 mpvPause=0 pending=none
+MPV_PLAYBACK BRIDGE set-pause=true
+2026-12-03 12:09:26.472 KazumiAVKitShellProbe[15303:2240060] B1 COMMAND native-pause count=20
+2026-12-03 12:09:26.473 KazumiAVKitShellProbe[15303:2240060] D0 observation timeControlStatus=0 time=2.413 error=(null)
+2026-12-03 12:09:26.473 KazumiAVKitShellProbe[15303:2240060] B1 SHADOW timeControlStatus=0 (diagnostic, not play intent)
+2026-12-03 12:09:26.476 KazumiAVKitShellProbe[15303:2240060] D0 clock=2.413 duration=12.000 rate=0.00 defaultRate=1.00 status=0 selectedSpeed=1.00
+MPV_PLAYBACK [cplayer][v] Set property: pause=yes -> 1
+2026-12-03 12:09:26.673 KazumiAVKitShellProbe[15303:2240060] B0 MPV status=Paused time=2.433 duration=12.000 firstFrame=1 vo=gpu-next ao=audiounit drawable=(3840.0, 2160.0)
+2026-12-03 12:09:26.674 KazumiAVKitShellProbe[15303:2240060] B1 STATE mpv=2.433 shadow=2.413 drift=-0.021 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=20 suppressed=5
+MPV_PLAYBACK STATE time=2.4333333333333336 duration=12.0 paused=true vo=gpu-next ao=audiounit audio-params={"samplerate":48000,"channel-count":1,"channels":"mono","hr-channels":"mono","format":"floatp"}
+2026-12-03 12:09:27.173 KazumiAVKitShellProbe[15303:2240060] B1 STATE mpv=2.433 shadow=2.413 drift=-0.021 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=20 suppressed=5
+2026-12-03 12:09:27.376 KazumiAVKitShellProbe[15303:2240060] D0 nativeTransportBar visible=0
+2026-12-03 12:09:27.673 KazumiAVKitShellProbe[15303:2240060] B0 MPV status=Paused time=2.433 duration=12.000 firstFrame=1 vo=gpu-next ao=audiounit drawable=(3840.0, 2160.0)
+2026-12-03 12:09:27.673 KazumiAVKitShellProbe[15303:2240060] B1 STATE mpv=2.433 shadow=2.413 drift=-0.021 duration=12.000 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 commands=20 suppressed=5
+MPV_PLAYBACK STATE time=2.4333333333333336 duration=12.0 paused=true vo=gpu-next ao=audiounit audio-params={"samplerate":48000,"channel-count":1,"channels":"mono","hr-channels":"mono","format":"floatp"}
+2026-12-03 12:09:27.973 KazumiAVKitShellProbe[15303:2240060] D0 observation rate=0 time=2.413 error=(null)
+2026-12-03 12:09:27.974 KazumiAVKitShellProbe[15303:2240060] D0 observation timeControlStatus=0 time=2.413 error=(null)
+2026-12-03 12:09:27.975 KazumiAVKitShellProbe[15303:2240060] B1 CLEANUP observations=0 timer=0 pending=0 commands=20 suppressed=5
+2026-12-03 12:09:27.975 KazumiAVKitShellProbe[15303:2240060] B1 Back dismissal: bridge invalidated before Shadow pause
+2026-12-03 12:09:28.557 KazumiAVKitShellProbe[15303:2240060] B1 BRIDGE deinit
+[mvk-info] Destroyed VkDevice on GPU Apple tvOS simulator GPU with 11 Vulkan extensions enabled.
+[mvk-info] Destroyed VkPhysicalDevice for GPU Apple tvOS simulator GPU with 0 MB of GPU memory still allocated.
+[mvk-info] Destroying VkInstance for Vulkan version 1.4.357 with 6 Vulkan extensions enabled.
+MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+2026-12-03 12:09:28.563 KazumiAVKitShellProbe[15303:2240060] B0 MPV stopped and core destroyed before render view detached
+2026-12-03 12:09:28.564 KazumiAVKitShellProbe[15303:2240060] D0 observation rate=0 time=2.413 error=(null)
+2026-12-03 12:09:28.564 KazumiAVKitShellProbe[15303:2240060] D0 observation timeControlStatus=0 time=2.413 error=(null)
+2026-12-03 12:09:28.572 KazumiAVKitShellProbe[15303:2240060] D0 nativeTransportBar visible=0
+2026-12-03 12:09:28.574 KazumiAVKitShellProbe[15303:2240060] D0 shadow released; returned to launcher

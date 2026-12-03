@@ -1,0 +1,222 @@
+diagnostic-runtime-restored.txt: 2026-12-03 15:37:59.785 KazumiTVMPVProbe[20262:298010] B33 scenePhase=active
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:31.718 KazumiTVMPVProbe[20262:298010] B33 ROUTER open request=none session=none opens=1 dismissing=0
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=888AC967-F2BE-435A-92F4-AFDB40F1949D reason=Router.stopEngines hasCore=false
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=888AC967-F2BE-435A-92F4-AFDB40F1949D reason=unspecified hasCore=false
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:31.772 KazumiTVMPVProbe[20262:298010] B33 ROUTER prepare request=1904957A-26A1-4C80-9E89-00EB760F4494 session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 opens=1 dismissing=0
+diagnostic-runtime-restored.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:31.818 KazumiTVMPVProbe[20262:298010] B33 ROUTER open request=1904957A-26A1-4C80-9E89-00EB760F4494 session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 opens=2 dismissing=0
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:31.818 KazumiTVMPVProbe[20262:298010] B33 ROUTER dismiss callerID=binding request=1904957A-26A1-4C80-9E89-00EB760F4494 session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 opens=2 dismissing=0
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=true
+diagnostic-runtime-restored.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:32.884 KazumiTVMPVProbe[20262:298010] B33 ROUTER dismiss callerID=binding request=none session=none opens=2 dismissing=1
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=false
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:32.886 KazumiTVMPVProbe[20262:298010] B33 ROUTER cover.onDismiss request=none session=none opens=2 dismissing=1
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=false
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=Router.stopEngines hasCore=false
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=D2C0B21C-1B1E-4150-B363-1AB506A13B61 reason=unspecified hasCore=false
+diagnostic-runtime-restored.txt: 2026-12-03 15:38:32.887 KazumiTVMPVProbe[20262:298010] B33 ROUTER prepare request=724D2FCA-9069-4563-AE61-F67DA7B7F858 session=F6900199-5E65-405C-A95D-88E633CCD124 opens=2 dismissing=0
+diagnostic-runtime-restored.txt: MPV_PLAYBACK STOP session=F6900199-5E65-405C-A95D-88E633CCD124 reason=Original.onDisappear hasCore=false
+fix-runtime.txt: 2026-12-03 15:40:19.938 KazumiTVMPVProbe[20693:305801] B33 scenePhase=active
+fix-runtime.txt: 2026-12-03 15:40:40.467 KazumiTVMPVProbe[20693:305801] B33 ROUTER open request=none session=none opens=1 dismissing=0
+fix-runtime.txt: MPV_PLAYBACK STOP session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A reason=unspecified hasCore=false
+fix-runtime.txt: 2026-12-03 15:40:40.469 KazumiTVMPVProbe[20693:305801] B33 ROUTER prepare request=20916CAF-0730-4D4B-B4A7-7AE340791FBC session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A opens=1 dismissing=0
+fix-runtime.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+fix-runtime.txt: 2026-12-03 15:40:40.568 KazumiTVMPVProbe[20693:305801] B33 ROUTER open request=20916CAF-0730-4D4B-B4A7-7AE340791FBC session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A opens=2 dismissing=0
+fix-runtime.txt: 2026-12-03 15:40:40.568 KazumiTVMPVProbe[20693:305801] B33 ROUTER open duplicate ignored request=20916CAF-0730-4D4B-B4A7-7AE340791FBC session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A opens=2 dismissing=0
+fix-runtime.txt: 2026-12-03 15:40:57.433 KazumiTVMPVProbe[20693:305801] B33 ROUTER dismiss callerID=binding request=20916CAF-0730-4D4B-B4A7-7AE340791FBC session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A opens=2 dismissing=0
+fix-runtime.txt: MPV_PLAYBACK STOP session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A reason=Router.stopEngines hasCore=true
+fix-runtime.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+fix-runtime.txt: 2026-12-03 15:40:57.446 KazumiTVMPVProbe[20693:305801] B33 ROUTER cover.onDismiss request=none session=none opens=2 dismissing=1
+fix-runtime.txt: MPV_PLAYBACK STOP session=324250A9-BF2B-45FF-8B55-E0B175CBCC0A reason=Original.onDisappear hasCore=false
+fix-runtime.txt: 2026-12-03 15:42:12.972 KazumiTVMPVProbe[20693:305801] B33 ROUTER open request=none session=none opens=3 dismissing=0
+fix-runtime.txt: 2026-12-03 15:42:12.972 KazumiTVMPVProbe[20693:305801] B33 ROUTER prepare request=6BD22C63-68EE-4847-B691-34F3DAE98EE2 session=CBD9ED89-7532-4BD4-BA38-AB5C8FA54100 opens=3 dismissing=0
+fix-runtime.txt: MPV_PLAYBACK STOP session=3EE12F98-759C-49BC-A9B6-BA6794213F97 reason=unspecified hasCore=false
+fix-runtime.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+fix-runtime.txt: 2026-12-03 15:42:13.333 KazumiTVMPVProbe[20693:305801] B33 SPEED source=MPV-readback selected=1.00 mpv=1.00
+fix-runtime.txt: 2026-12-03 15:42:13.333 KazumiTVMPVProbe[20693:305801] B33 TRACKS registered main=1 entries=0 identifier=dev.kazumi.mpv.tracks
+fix-runtime.txt: 2026-12-03 15:42:17.275 KazumiTVMPVProbe[20693:305801] B33 TRACKS registered main=1 entries=1 identifier=dev.kazumi.mpv.tracks
+fix-runtime.txt: 2026-12-03 15:42:18.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=2.065 shadow=1.947 drift=-0.118 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7041.567 commands=0 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:20.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=4.067 shadow=3.947 drift=-0.120 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7043.567 commands=0 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:22.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=6.069 shadow=5.947 drift=-0.122 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7045.567 commands=0 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:23.668 KazumiTVMPVProbe[20693:305801] B1 COMMAND native-pause count=1
+fix-runtime.txt: 2026-12-03 15:42:24.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7047.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:26.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7049.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:28.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7051.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:30.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7053.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:32.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7055.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:34.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7057.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:36.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7059.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:38.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7061.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:40.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7063.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:42.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7065.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:44.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7067.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:46.464 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7069.567 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:48.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7071.568 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:50.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7073.568 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:52.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7075.568 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:54.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=7.279 shadow=7.119 drift=-0.160 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7077.568 commands=1 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:55.322 KazumiTVMPVProbe[20693:305801] B1 COMMAND native-play count=2
+fix-runtime.txt: 2026-12-03 15:42:56.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=8.405 shadow=8.263 drift=-0.142 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7079.568 commands=2 suppressed=1
+fix-runtime.txt: 2026-12-03 15:42:58.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=10.407 shadow=10.263 drift=-0.144 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7081.568 commands=2 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:00.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=12.409 shadow=12.263 drift=-0.146 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7083.568 commands=2 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:01.876 KazumiTVMPVProbe[20693:305801] B1 COMMAND native-pause count=3
+fix-runtime.txt: 2026-12-03 15:43:02.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7085.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:04.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7087.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:06.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7089.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:08.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7091.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:10.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7093.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:12.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7095.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:14.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7097.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:16.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7099.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:18.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7101.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:18.934 KazumiTVMPVProbe[20693:305801] B33 SPEED begin transaction=DC0F0185-5362-401F-946D-417E285C6499 source=native-defaultRate requested=1.50 shadowRate=0.00 defaultRate=1.50 mpv=1.00
+fix-runtime.txt: 2026-12-03 15:43:18.934 KazumiTVMPVProbe[20693:305801] B33 SPEED end transaction=DC0F0185-5362-401F-946D-417E285C6499 result=confirmed readback=1.50 pause=1
+fix-runtime.txt: 2026-12-03 15:43:19.065 KazumiTVMPVProbe[20693:305801] B33 SPEED source=MPV-readback selected=1.50 mpv=1.50
+fix-runtime.txt: 2026-12-03 15:43:20.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7103.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:22.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7105.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:24.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7107.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:26.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7109.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:28.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7111.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:30.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7113.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:32.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7115.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:34.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=13.827 shadow=13.644 drift=-0.183 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.50 uptime=7117.568 commands=3 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:35.855 KazumiTVMPVProbe[20693:305801] B1 COMMAND native-play count=4
+fix-runtime.txt: 2026-12-03 15:43:36.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=14.619 shadow=14.561 drift=-0.058 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7119.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:38.465 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=17.622 shadow=17.561 drift=-0.061 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7121.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:40.499 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=20.667 shadow=20.612 drift=-0.055 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7123.602 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:42.466 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=23.628 shadow=23.561 drift=-0.067 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7125.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:44.466 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=26.631 shadow=26.561 drift=-0.070 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7127.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:46.467 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=29.634 shadow=29.561 drift=-0.073 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7129.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:48.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=32.595 shadow=32.562 drift=-0.034 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7131.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:50.467 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=35.640 shadow=35.561 drift=-0.079 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7133.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:52.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=38.601 shadow=38.561 drift=-0.040 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.50 mpvSpeed=1.50 uptime=7135.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:52.497 KazumiTVMPVProbe[20693:305801] B33 SPEED begin transaction=F2DB4CA4-B30D-4CE4-8281-CFDEB77DBB41 source=native-defaultRate requested=2.00 shadowRate=1.50 defaultRate=2.00 mpv=1.50
+fix-runtime.txt: 2026-12-03 15:43:52.497 KazumiTVMPVProbe[20693:305801] B33 SPEED end transaction=F2DB4CA4-B30D-4CE4-8281-CFDEB77DBB41 result=confirmed readback=2.00 pause=0
+fix-runtime.txt: 2026-12-03 15:43:52.669 KazumiTVMPVProbe[20693:305801] B33 SPEED source=MPV-readback selected=2.00 mpv=2.00
+fix-runtime.txt: 2026-12-03 15:43:54.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=42.480 shadow=42.545 drift=0.065 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=2.00 mpvSpeed=2.00 uptime=7137.567 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:56.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=46.484 shadow=46.546 drift=0.061 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=2.00 mpvSpeed=2.00 uptime=7139.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:43:58.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=50.488 shadow=50.545 drift=0.057 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=2.00 mpvSpeed=2.00 uptime=7141.567 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:00.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=54.492 shadow=54.545 drift=0.053 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=2.00 mpvSpeed=2.00 uptime=7143.567 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:02.469 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=58.496 shadow=58.546 drift=0.049 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=2.00 mpvSpeed=2.00 uptime=7145.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:04.468 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=62.500 shadow=62.545 drift=0.045 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=2.00 mpvSpeed=2.00 uptime=7147.567 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:05.238 KazumiTVMPVProbe[20693:305801] B33 SPEED begin transaction=58136999-D08F-4710-B498-2B6969D08E91 source=native-defaultRate requested=1.00 shadowRate=2.00 defaultRate=1.00 mpv=2.00
+fix-runtime.txt: 2026-12-03 15:44:05.239 KazumiTVMPVProbe[20693:305801] B33 SPEED end transaction=58136999-D08F-4710-B498-2B6969D08E91 result=confirmed readback=1.00 pause=0
+fix-runtime.txt: 2026-12-03 15:44:05.270 KazumiTVMPVProbe[20693:305801] B33 SPEED source=MPV-readback selected=1.00 mpv=1.00
+fix-runtime.txt: 2026-12-03 15:44:06.469 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=65.462 shadow=65.317 drift=-0.145 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7149.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:08.469 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=67.464 shadow=67.317 drift=-0.147 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7151.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:10.469 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=69.466 shadow=69.317 drift=-0.149 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7153.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:12.469 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=71.468 shadow=71.317 drift=-0.151 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7155.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:14.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=73.470 shadow=73.317 drift=-0.153 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7157.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:16.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=75.472 shadow=75.317 drift=-0.155 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7159.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:18.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=77.474 shadow=77.317 drift=-0.157 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7161.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:20.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=79.476 shadow=79.317 drift=-0.159 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7163.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:22.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=81.478 shadow=81.317 drift=-0.161 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7165.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:24.469 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=83.480 shadow=83.316 drift=-0.163 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7167.567 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:26.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=85.482 shadow=85.317 drift=-0.165 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7169.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:28.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=87.484 shadow=87.317 drift=-0.167 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7171.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:30.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=89.486 shadow=89.317 drift=-0.169 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7173.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:31.675 KazumiTVMPVProbe[20693:305801] B33 TRACKS action subtitles-off
+fix-runtime.txt: MPV_PLAYBACK CONTROL track type=sub selected=-1
+fix-runtime.txt: 2026-12-03 15:44:32.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=91.488 shadow=91.317 drift=-0.171 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7175.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:34.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=93.490 shadow=93.317 drift=-0.173 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7177.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:36.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=95.450 shadow=95.317 drift=-0.133 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7179.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:38.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=97.452 shadow=97.317 drift=-0.135 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7181.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:40.470 KazumiTVMPVProbe[20693:305801] B1 STATE mpv=99.454 shadow=99.317 drift=-0.137 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7183.568 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:42.118 KazumiTVMPVProbe[20693:305801] B33 ROUTER dismiss callerID=binding request=6BD22C63-68EE-4847-B691-34F3DAE98EE2 session=CBD9ED89-7532-4BD4-BA38-AB5C8FA54100 opens=3 dismissing=0
+fix-runtime.txt: 2026-12-03 15:44:42.123 KazumiTVMPVProbe[20693:305801] B1 CLEANUP observations=0 timer=0 pending=0 commands=4 suppressed=1
+fix-runtime.txt: 2026-12-03 15:44:42.123 KazumiTVMPVProbe[20693:305801] B1 BRIDGE deinit
+fix-runtime.txt: MPV_PLAYBACK STOP session=3EE12F98-759C-49BC-A9B6-BA6794213F97 reason=unspecified hasCore=true
+fix-runtime.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+fix-runtime.txt: 2026-12-03 15:44:42.186 KazumiTVMPVProbe[20693:305801] B33 ROUTER cover.onDismiss request=none session=none opens=3 dismissing=1
+final-runtime.txt: 2026-12-03 15:45:37.359 KazumiTVMPVProbe[21495:323950] B33 scenePhase=active
+final-runtime.txt: 2026-12-03 15:46:14.544 KazumiTVMPVProbe[21495:323950] B33 ROUTER open request=none session=none opens=1 dismissing=0
+final-runtime.txt: 2026-12-03 15:46:14.545 KazumiTVMPVProbe[21495:323950] B33 ROUTER prepare request=0E0B44AA-B0B6-4A44-9D5B-D92BFFC1A7E0 session=B2F5976E-FC66-47A1-92D9-206FC173316C opens=1 dismissing=0
+final-runtime.txt: MPV_PLAYBACK STOP session=31678A2F-C89D-42A7-85DB-CAE620B584D6 reason=unspecified hasCore=false
+final-runtime.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+final-runtime.txt: 2026-12-03 15:46:14.860 KazumiTVMPVProbe[21495:323950] B33 SPEED source=MPV-readback selected=1.00 mpv=1.00
+final-runtime.txt: 2026-12-03 15:46:14.860 KazumiTVMPVProbe[21495:323950] B33 TRACKS registered main=1 entries=0 identifier=dev.kazumi.mpv.tracks
+final-runtime.txt: 2026-12-03 15:46:18.113 KazumiTVMPVProbe[21495:323950] B33 TITLE metadataCount=2 language=und
+final-runtime.txt: 2026-12-03 15:46:18.819 KazumiTVMPVProbe[21495:323950] B33 TRACKS registered main=1 entries=1 identifier=dev.kazumi.mpv.tracks
+final-runtime.txt: 2026-12-03 15:46:20.010 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=2.065 shadow=1.952 drift=-0.113 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7283.107 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:22.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=4.025 shadow=3.951 drift=-0.074 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7285.107 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:24.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=6.027 shadow=5.951 drift=-0.076 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7287.107 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:26.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=8.029 shadow=7.951 drift=-0.078 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7289.107 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:28.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=10.073 shadow=9.951 drift=-0.122 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7291.107 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:30.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=12.033 shadow=11.951 drift=-0.082 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7293.107 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:30.605 KazumiTVMPVProbe[21495:323950] B1 COMMAND native-pause count=1
+final-runtime.txt: 2026-12-03 15:46:32.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=12.659 shadow=12.513 drift=-0.146 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7295.107 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:34.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=12.659 shadow=12.513 drift=-0.146 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7297.107 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:36.009 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=12.659 shadow=12.513 drift=-0.146 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7299.107 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:36.408 KazumiTVMPVProbe[21495:323950] B33 scenePhase=inactive
+final-runtime.txt: 2026-12-03 15:46:37.468 KazumiTVMPVProbe[21495:323950] B33 scenePhase=background
+final-runtime.txt: 2026-12-03 15:46:37.468 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=binding request=0E0B44AA-B0B6-4A44-9D5B-D92BFFC1A7E0 session=B2F5976E-FC66-47A1-92D9-206FC173316C opens=1 dismissing=0
+final-runtime.txt: 2026-12-03 15:46:37.469 KazumiTVMPVProbe[21495:323950] B1 CLEANUP observations=0 timer=0 pending=0 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:46:37.469 KazumiTVMPVProbe[21495:323950] B1 BRIDGE deinit
+final-runtime.txt: MPV_PLAYBACK STOP session=31678A2F-C89D-42A7-85DB-CAE620B584D6 reason=unspecified hasCore=true
+final-runtime.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+final-runtime.txt: 2026-12-03 15:46:37.613 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=binding request=none session=none opens=1 dismissing=1
+final-runtime.txt: 2026-12-03 15:46:37.613 KazumiTVMPVProbe[21495:323950] B33 ROUTER cover.onDismiss request=none session=none opens=1 dismissing=1
+final-runtime.txt: 2026-12-03 15:46:45.423 KazumiTVMPVProbe[21495:323950] B33 scenePhase=inactive
+final-runtime.txt: 2026-12-03 15:46:45.446 KazumiTVMPVProbe[21495:323950] B33 scenePhase=active
+final-runtime.txt: 2026-12-03 15:46:57.828 KazumiTVMPVProbe[21495:323950] B33 ROUTER open request=none session=none opens=2 dismissing=0
+final-runtime.txt: 2026-12-03 15:46:57.828 KazumiTVMPVProbe[21495:323950] B33 ROUTER prepare request=9B6F2EAF-5FAA-45DD-AF5A-39971D5D18F6 session=19D9CFEC-AEBC-4BF2-855C-9C2126020456 opens=2 dismissing=0
+final-runtime.txt: MPV_PLAYBACK STOP session=E5C45060-E445-43A3-9CC4-797558848937 reason=unspecified hasCore=false
+final-runtime.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+final-runtime.txt: 2026-12-03 15:46:58.110 KazumiTVMPVProbe[21495:323950] B33 SPEED source=MPV-readback selected=1.00 mpv=1.00
+final-runtime.txt: 2026-12-03 15:46:58.110 KazumiTVMPVProbe[21495:323950] B33 TRACKS registered main=1 entries=0 identifier=dev.kazumi.mpv.tracks
+final-runtime.txt: 2026-12-03 15:47:01.361 KazumiTVMPVProbe[21495:323950] B33 TITLE metadataCount=2 language=und
+final-runtime.txt: 2026-12-03 15:47:02.060 KazumiTVMPVProbe[21495:323950] B33 TRACKS registered main=1 entries=1 identifier=dev.kazumi.mpv.tracks
+final-runtime.txt: 2026-12-03 15:47:03.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=2.023 shadow=1.961 drift=-0.062 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7326.358 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:05.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=4.025 shadow=3.961 drift=-0.065 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7328.357 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:07.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=6.027 shadow=5.961 drift=-0.067 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7330.358 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:09.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=8.029 shadow=7.961 drift=-0.069 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7332.358 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:11.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=10.031 shadow=9.961 drift=-0.071 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7334.358 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:13.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=12.033 shadow=11.961 drift=-0.073 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7336.358 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:15.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=14.035 shadow=13.961 drift=-0.075 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7338.357 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:17.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=16.037 shadow=15.961 drift=-0.077 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7340.357 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:19.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=18.039 shadow=17.961 drift=-0.079 duration=1420.096 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7342.357 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:20.834 KazumiTVMPVProbe[21495:323950] B1 COMMAND native-pause count=1
+final-runtime.txt: 2026-12-03 15:47:21.259 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=19.624 shadow=19.510 drift=-0.114 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7344.357 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:23.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=19.624 shadow=19.510 drift=-0.114 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7346.358 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:25.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=19.624 shadow=19.510 drift=-0.114 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7348.357 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:27.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=19.624 shadow=19.510 drift=-0.114 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7350.357 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:29.260 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=19.624 shadow=19.510 drift=-0.114 duration=1420.096 pause=1 seeking=0 buffering=0 eof=0 rate=0.00 mpvSpeed=1.00 uptime=7352.357 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:29.953 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=binding request=9B6F2EAF-5FAA-45DD-AF5A-39971D5D18F6 session=19D9CFEC-AEBC-4BF2-855C-9C2126020456 opens=2 dismissing=0
+final-runtime.txt: 2026-12-03 15:47:29.954 KazumiTVMPVProbe[21495:323950] B1 CLEANUP observations=0 timer=0 pending=0 commands=1 suppressed=1
+final-runtime.txt: 2026-12-03 15:47:29.954 KazumiTVMPVProbe[21495:323950] B1 BRIDGE deinit
+final-runtime.txt: MPV_PLAYBACK STOP session=E5C45060-E445-43A3-9CC4-797558848937 reason=unspecified hasCore=true
+final-runtime.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+final-runtime.txt: 2026-12-03 15:47:30.032 KazumiTVMPVProbe[21495:323950] B33 ROUTER cover.onDismiss request=none session=none opens=2 dismissing=1
+final-runtime.txt: 2026-12-03 15:48:17.204 KazumiTVMPVProbe[21495:323950] B33 ROUTER open request=none session=none opens=3 dismissing=0
+final-runtime.txt: MPV_PLAYBACK STOP session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D reason=unspecified hasCore=false
+final-runtime.txt: 2026-12-03 15:48:17.204 KazumiTVMPVProbe[21495:323950] B33 ROUTER prepare request=7CACFF21-F77D-442A-9BC3-7BC8015B5B80 session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D opens=3 dismissing=0
+final-runtime.txt: 2026-12-03 15:48:17.208 KazumiTVMPVProbe[21495:323950] B33 ROUTER open request=7CACFF21-F77D-442A-9BC3-7BC8015B5B80 session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D opens=4 dismissing=0
+final-runtime.txt: 2026-12-03 15:48:17.209 KazumiTVMPVProbe[21495:323950] B33 ROUTER open duplicate ignored request=7CACFF21-F77D-442A-9BC3-7BC8015B5B80 session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D opens=4 dismissing=0
+final-runtime.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+final-runtime.txt: 2026-12-03 15:48:29.633 KazumiTVMPVProbe[21495:323950] B33 EOF session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D
+final-runtime.txt: 2026-12-03 15:48:29.633 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=7CACFF21-F77D-442A-9BC3-7BC8015B5B80 request=7CACFF21-F77D-442A-9BC3-7BC8015B5B80 session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D opens=4 dismissing=0
+final-runtime.txt: MPV_PLAYBACK STOP session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D reason=Router.stopEngines hasCore=true
+final-runtime.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+final-runtime.txt: 2026-12-03 15:48:30.166 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=binding request=none session=none opens=4 dismissing=1
+final-runtime.txt: 2026-12-03 15:48:30.166 KazumiTVMPVProbe[21495:323950] B33 ROUTER cover.onDismiss request=none session=none opens=4 dismissing=1
+final-runtime.txt: MPV_PLAYBACK STOP session=D962E648-FECC-4749-AFB2-C1AD5D6CFE5D reason=Original.onDisappear hasCore=false
+final-runtime.txt: 2026-12-03 15:49:09.464 KazumiTVMPVProbe[21495:323950] B33 ROUTER open request=none session=none opens=5 dismissing=0
+final-runtime.txt: 2026-12-03 15:49:09.465 KazumiTVMPVProbe[21495:323950] B33 ROUTER prepare request=3BB54BD0-3C43-49C8-BE72-10651C98D41E session=F73C0D6F-CD9C-44B4-9CC1-A63EF272564C opens=5 dismissing=0
+final-runtime.txt: MPV_PLAYBACK STOP session=B694EB02-D053-43D0-A36E-F902796A0F3E reason=unspecified hasCore=false
+final-runtime.txt: MPV_PLAYBACK core initialized; ao-list=unavailable; vo-list=unavailable; layer=(3840.0, 2160.0)
+final-runtime.txt: 2026-12-03 15:49:09.693 KazumiTVMPVProbe[21495:323950] B33 SPEED source=MPV-readback selected=1.00 mpv=1.00
+final-runtime.txt: 2026-12-03 15:49:09.694 KazumiTVMPVProbe[21495:323950] B33 TRACKS registered main=1 entries=0 identifier=dev.kazumi.mpv.tracks
+final-runtime.txt: 2026-12-03 15:49:09.698 KazumiTVMPVProbe[21495:323950] B33 TITLE metadataCount=2 language=und
+final-runtime.txt: 2026-12-03 15:49:10.694 KazumiTVMPVProbe[21495:323950] B33 TRACKS registered main=1 entries=1 identifier=dev.kazumi.mpv.tracks
+final-runtime.txt: 2026-12-03 15:49:11.694 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=2.100 shadow=1.916 drift=-0.184 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7454.791 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:49:13.693 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=4.100 shadow=3.916 drift=-0.184 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7456.791 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:49:15.693 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=6.100 shadow=5.916 drift=-0.184 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7458.791 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:49:17.693 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=8.100 shadow=7.916 drift=-0.184 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7460.791 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:49:19.693 KazumiTVMPVProbe[21495:323950] B1 STATE mpv=10.100 shadow=9.916 drift=-0.184 duration=12.000 pause=0 seeking=0 buffering=0 eof=0 rate=1.00 mpvSpeed=1.00 uptime=7462.791 commands=0 suppressed=1
+final-runtime.txt: 2026-12-03 15:49:21.722 KazumiTVMPVProbe[21495:323950] B1 CLEANUP observations=0 timer=0 pending=0 commands=0 suppressed=1
+final-runtime.txt: MPV_PLAYBACK STOP session=B694EB02-D053-43D0-A36E-F902796A0F3E reason=unspecified hasCore=true
+final-runtime.txt: MPV_PLAYBACK DESTROYED core; Metal layer may now detach
+final-runtime.txt: 2026-12-03 15:49:21.758 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=3BB54BD0-3C43-49C8-BE72-10651C98D41E request=3BB54BD0-3C43-49C8-BE72-10651C98D41E session=F73C0D6F-CD9C-44B4-9CC1-A63EF272564C opens=5 dismissing=0
+final-runtime.txt: 2026-12-03 15:49:21.758 KazumiTVMPVProbe[21495:323950] B1 BRIDGE deinit
+final-runtime.txt: 2026-12-03 15:49:22.377 KazumiTVMPVProbe[21495:323950] B33 ROUTER dismiss callerID=binding request=none session=none opens=5 dismissing=1
+final-runtime.txt: 2026-12-03 15:49:22.377 KazumiTVMPVProbe[21495:323950] B33 ROUTER cover.onDismiss request=none session=none opens=5 dismissing=1

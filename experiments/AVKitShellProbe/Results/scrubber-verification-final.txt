@@ -1,0 +1,69 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-03 09:26:21.276 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=1375.000 duration=1420.000 rate=2.00 defaultRate=2.00 status=2 selectedSpeed=2.00
+2026-12-03 09:26:23.776 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=1380.000 duration=1420.000 rate=2.00 defaultRate=2.00 status=2 selectedSpeed=2.00
+2026-12-03 09:26:25.366 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=1
+2026-12-03 09:26:25.557 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=0 time=1382.924 error=(null)
+2026-12-03 09:26:25.560 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=0 time=1382.924 error=(null)
+2026-12-03 09:26:25.560 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 Back dismissal: shadow paused
+2026-12-03 09:26:25.761 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=1382.924 duration=1420.000 rate=0.00 defaultRate=2.00 status=0 selectedSpeed=2.00
+2026-12-03 09:26:25.916 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:26:26.384 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=0 time=1382.924 error=(null)
+2026-12-03 09:26:26.384 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=0 time=1382.924 error=(null)
+2026-12-03 09:26:26.418 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:26:26.420 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 shadow released; returned to launcher
+2026-12-03 09:26:45.417 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 SHADOW_RESOURCE=file:///Users/azhu/Library/Developer/CoreSimulator/Devices/594537D4-94B9-4AD8-90E3-38BAD9651D5B/data/Containers/Bundle/Application/C25C1FD2-A214-4CDA-9E9F-002047FBE4B3/KazumiAVKitShellProbe.app/Media/black.mp4 fileOnly=1 sourceDuration=10.000000 sourceAudioTracks=0 segments=142 compositionDuration=1420.000000
+2026-12-03 09:26:45.632 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation status=1 time=0.000 error=(null)
+2026-12-03 09:26:46.142 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=1 time=0.000 error=(null)
+2026-12-03 09:26:46.143 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=1 time=0.000 error=(null)
+2026-12-03 09:26:46.146 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=2 time=0.000 error=(null)
+2026-12-03 09:26:46.159 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=1
+2026-12-03 09:26:46.175 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=0.015 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:26:46.718 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:26:47.305 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=1
+2026-12-03 09:26:47.324 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=0 time=1.143 error=(null)
+2026-12-03 09:26:47.326 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=0 time=1.143 error=(null)
+2026-12-03 09:26:47.326 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 Back dismissal: shadow paused
+2026-12-03 09:26:47.345 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=1.143 duration=1420.000 rate=0.00 defaultRate=1.00 status=0 selectedSpeed=1.00
+2026-12-03 09:26:47.930 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=0 time=1.143 error=(null)
+2026-12-03 09:26:47.930 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=0 time=1.143 error=(null)
+2026-12-03 09:26:47.934 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:26:47.937 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 shadow released; returned to launcher
+2026-12-03 09:29:39.902 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 SHADOW_RESOURCE=file:///Users/azhu/Library/Developer/CoreSimulator/Devices/594537D4-94B9-4AD8-90E3-38BAD9651D5B/data/Containers/Bundle/Application/C25C1FD2-A214-4CDA-9E9F-002047FBE4B3/KazumiAVKitShellProbe.app/Media/black.mp4 fileOnly=1 sourceDuration=10.000000 sourceAudioTracks=0 segments=142 compositionDuration=1420.000000
+2026-12-03 09:29:39.962 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation status=1 time=0.000 error=(null)
+2026-12-03 09:29:40.482 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=1 time=0.000 error=(null)
+2026-12-03 09:29:40.482 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=1 time=0.000 error=(null)
+2026-12-03 09:29:40.484 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=2 time=0.000 error=(null)
+2026-12-03 09:29:40.487 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=1
+2026-12-03 09:29:40.505 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=0.006 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:29:45.499 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:29:45.519 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=5.020 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:29:50.499 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=10.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:29:55.499 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=15.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:00.499 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=20.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:05.499 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=25.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:08.651 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=1
+2026-12-03 09:30:08.671 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=0 time=28.150 error=(null)
+2026-12-03 09:30:08.671 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=0 time=28.150 error=(null)
+2026-12-03 09:30:08.677 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=28.150 duration=1420.000 rate=0.00 defaultRate=1.00 status=0 selectedSpeed=1.00
+2026-12-03 09:30:16.674 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:30:37.667 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 NATIVE_SEEK from=28.150 to=166.452
+2026-12-03 09:30:37.669 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=166.452 duration=1420.000 rate=0.00 defaultRate=1.00 status=0 selectedSpeed=1.00
+2026-12-03 09:30:37.686 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=1 time=166.452 error=(null)
+2026-12-03 09:30:37.687 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=1 time=166.452 error=(null)
+2026-12-03 09:30:37.688 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=2 time=166.452 error=(null)
+2026-12-03 09:30:37.691 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=166.453 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:40.686 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0
+2026-12-03 09:30:41.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=170.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:46.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=175.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:51.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=180.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:30:56.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=185.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:31:01.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=190.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:31:06.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=195.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:31:11.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=200.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:31:16.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=205.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:31:21.238 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=210.000 duration=1420.000 rate=1.00 defaultRate=1.00 status=2 selectedSpeed=1.00
+2026-12-03 09:31:23.386 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=1
+2026-12-03 09:31:23.407 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation rate=0 time=212.146 error=(null)
+2026-12-03 09:31:23.407 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 observation timeControlStatus=0 time=212.146 error=(null)
+2026-12-03 09:31:23.414 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 clock=212.146 duration=1420.000 rate=0.00 defaultRate=1.00 status=0 selectedSpeed=1.00
+2026-12-03 09:32:08.040 Df KazumiAVKitShellProbe[63195:197f1f] (KazumiAVKitShellProbe.debug.dylib) D0 nativeTransportBar visible=0

@@ -1,0 +1,14 @@
+{'CFBundleIdentifier': 'dev.azhu.kazumi.tv.avkitshellprobe', 'CFBundleExecutable': 'KazumiAVKitShellProbe', 'CFBundlePackageType': 'APPL', 'CFBundleSupportedPlatforms': ['AppleTVSimulator'], 'MinimumOSVersion': '27.2', 'bundledBlackBytes': 12299, 'sourceBlackSHA256': '9becee68b1bb454ec8ff05c40d507bc47eaf74a973186b059f8944f108f073ef', 'bundleBlackSHA256': '9becee68b1bb454ec8ff05c40d507bc47eaf74a973186b059f8944f108f073ef'}
+experiments/AVKitShellProbe/.validation/DerivedData/Build/Products/Debug-appletvsimulator/KazumiAVKitShellProbe.app/KazumiAVKitShellProbe:
+	@rpath/KazumiAVKitShellProbe.debug.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+experiments/AVKitShellProbe/.validation/DerivedData/Build/Products/Debug-appletvsimulator/KazumiAVKitShellProbe.app/KazumiAVKitShellProbe.debug.dylib:
+	@rpath/KazumiAVKitShellProbe.debug.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+	/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)
+	/System/Library/Frameworks/AVKit.framework/AVKit (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)
+	/System/Library/Frameworks/CoreMedia.framework/CoreMedia (compatibility version 1.0.0, current version 3385.14.2)
+	/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13)
