@@ -14,9 +14,9 @@ final class TVMediaPageClient: @unchecked Sendable {
     private let imported = NSLock()
     private var seeded: Set<String> = []
 
-    init(configuration: URLSessionConfiguration = .ephemeral) {
+    init(configuration: URLSessionConfiguration = .ephemeral, jar: TVCookieJar? = nil) {
         self.configuration = configuration.copy() as! URLSessionConfiguration
-        cookies = configuration.httpCookieStorage ?? URLSessionConfiguration.ephemeral.httpCookieStorage!
+        cookies = jar?.storage ?? configuration.httpCookieStorage ?? URLSessionConfiguration.ephemeral.httpCookieStorage!
         self.configuration.httpCookieStorage = cookies
         self.configuration.httpShouldSetCookies = true
         self.configuration.httpCookieAcceptPolicy = .always

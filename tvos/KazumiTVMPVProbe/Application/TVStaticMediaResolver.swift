@@ -182,7 +182,7 @@ struct TVMediaDocument {
     }
 
     /// Ignore commented-out examples and constructor text inside JS strings.
-    private static func isCode(_ source: String, at target: String.Index) -> Bool {
+    static func isCode(_ source: String, at target: String.Index) -> Bool {
         var i = source.startIndex, quote: Character?, escaped = false, line = false, block = false
         while i < target {
             let c = source[i], next = source.index(after: i)

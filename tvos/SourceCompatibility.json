@@ -1,9 +1,9 @@
 {
   "checkpoint": "a5798e5b526d18918e90920df1cc5c94f7872915",
-  "branch": "feature/tvos-source-compatibility",
-  "testedAt": "2026-12-03",
+  "branch": "feature/tvos-js-source-runtime",
+  "testedAt": "2026-12-04",
   "platform": "tvOS 27.2 arm64 Simulator",
-  "scope": "Installed 17 rules; sample keywords 学生会也有洞 / 脑洞学生会 / 葬送的芙莉莲; first episode of up to four routes; no catalog install/update.",
+  "scope": "B3.5 reverified AGE first route, sorani, xfdmnext, giriGiriLove and MXdm. The remaining 12 source rows retain B3.4 evidence from 2026-12-03; not a new full 17-source run.",
   "passDefinition": "Actual RuleEngine search and episodes, resolved media URL, MPV playback-restart + vo-configured + video dimensions, and media clock advances >0.6 s. Not a visual or audible human/device acceptance.",
   "baselineCounts": {
     "PARTIAL": 11,
@@ -32,7 +32,9 @@
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.3",
-      "investigation": "MacCMS encrypt=2 解出的是 LMM 播放页而非媒体；已跟进固定页面，后续没有已支持的静态媒体字面量。两条线路均未取得媒体，专用协议待研究。"
+      "investigation": "MacCMS encrypt=2 解出的是 LMM 播放页而非媒体；已跟进固定页面，后续没有已支持的静态媒体字面量。两条线路均未取得媒体，专用协议待研究。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "episodes": "FAIL",
@@ -46,7 +48,9 @@
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.2",
-      "investigation": "规则可搜索到《葬送的芙莉莲 第二季》，但 XPath 章节结果为零；当前目录规则标有 deprecated，未自动替换已安装 1.2。"
+      "investigation": "规则可搜索到《葬送的芙莉莲 第二季》，但 XPath 章节结果为零；当前目录规则标有 deprecated，未自动替换已安装 1.2。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路2: media=PASS mpv=FAIL | 播放线路3: media=PASS mpv=FAIL",
@@ -63,7 +67,9 @@
       "search": "PASS",
       "transport": "PARTIAL",
       "version": "1.4",
-      "investigation": "第一线路的 player_aaaa.url 是不透明 YDY 标识；第二、三线路可提取 HLS，但 MPV 分别收到 CDN HTTP 404，不是 WebKit 缺失。"
+      "investigation": "第一线路的 player_aaaa.url 是不透明 YDY 标识；第二、三线路可提取 HLS，但 MPV 分别收到 CDN HTTP 404，不是 WebKit 缺失。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "episodes": "NOT TESTED",
@@ -75,7 +81,9 @@
       "search": "FAIL",
       "transport": "NOT TESTED",
       "version": "1.2",
-      "investigation": "三个样本关键词均没有匹配结果；不能据此证明站点其他番剧全部不可用，详情与媒体未测。"
+      "investigation": "三个样本关键词均没有匹配结果；不能据此证明站点其他番剧全部不可用，详情与媒体未测。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路3: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
@@ -91,7 +99,9 @@
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.4",
-      "investigation": "播放页有固定 hhplayer iframe，跟进后无可识别静态媒体；三条线路均未解出最终 URL，供应商协议待验证。"
+      "investigation": "播放页有固定 hhplayer iframe，跟进后无可识别静态媒体；三条线路均未解出最终 URL，供应商协议待验证。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路3: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路4: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
@@ -107,7 +117,9 @@
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.0",
-      "investigation": "播放页 hm_playfram.src 为空，由外部脚本更新；页面无静态 video/source URL。尚未移植其播放器接口，不能断言一定需要完整浏览器。"
+      "investigation": "播放页 hm_playfram.src 为空，由外部脚本更新；页面无静态 video/source URL。尚未移植其播放器接口，不能断言一定需要完整浏览器。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "episodes": "NOT TESTED",
@@ -119,7 +131,9 @@
       "search": "FAIL",
       "transport": "NOT TESTED",
       "version": "1.2",
-      "investigation": "搜索请求 HTTP 403；未绕过反爬或假定此错误必然需要浏览器。"
+      "investigation": "搜索请求 HTTP 403；未绕过反爬或假定此错误必然需要浏览器。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "episodes": "NOT TESTED",
@@ -131,7 +145,9 @@
       "search": "FAIL",
       "transport": "NOT TESTED",
       "version": "2.3",
-      "investigation": "规则配置的搜索接口 HTTP 404；未猜测或自动更换域名/规则。"
+      "investigation": "规则配置的搜索接口 HTTP 404；未猜测或自动更换域名/规则。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "attempts": "cht: media=PASS mpv=PASS",
@@ -148,7 +164,10 @@
       "search": "PASS",
       "transport": "PASS",
       "version": "2.6",
-      "investigation": "cht 首集真实 HLS，由 MPV gpu-next/audiounit 播放并前进，回归通过；人工听音与真机未验收。"
+      "investigation": "cht 首集真实 HLS，由 MPV gpu-next/audiounit 播放并前进，回归通过；人工听音与真机未验收。",
+      "lastVerifiedAt": "2026-12-04",
+      "verificationPhase": "B3.5",
+      "previousB34Attempts": "cht: media=PASS mpv=PASS"
     },
     {
       "attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
@@ -164,7 +183,9 @@
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.1",
-      "investigation": "player_aaaa 指向 next.xifanacg 页面；已跟进静态跳转，目标前端没有支持的静态媒体字段，专用 API 待分析。"
+      "investigation": "player_aaaa 指向 next.xifanacg 页面；已跟进静态跳转，目标前端没有支持的静态媒体字段，专用 API 待分析。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路3: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路4: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
@@ -180,10 +201,12 @@
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.2",
-      "investigation": "player_aaaa encrypt=2 内容按 Base64 解码后不是 UTF-8 URL；不是标准 MacCMS Base64→百分号解码，进一步供应商变换未实现。四线路未取得媒体。"
+      "investigation": "player_aaaa encrypt=2 内容按 Base64 解码后不是 UTF-8 URL；不是标准 MacCMS Base64→百分号解码，进一步供应商变换未实现。四线路未取得媒体。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
-      "attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
+      "attempts": "播放线路1: 来源运行能力未支持：sorani play permission denied",
       "episodeCount": "8",
       "episodes": "PASS",
       "matchedTitle": "学生会也有洞！",
@@ -192,11 +215,14 @@
       "name": "sorani",
       "overall": "PARTIAL",
       "query": "学生会也有洞",
-      "reason": "媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
+      "reason": "来源未授予播放权限：sorani。未取得媒体地址。",
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.0",
-      "investigation": "Svelte 服务端数据有 episodeId/playLines，但 playUrl 与 playPermission 为 null；现有规则只返回播放页，需要进一步验证播放权限/地址 API。未证明必须登录或 WebKit。"
+      "investigation": "B3.5：找到并实际调用官方前端使用的播放 API；HTTP 200/code 200，但 canPlay=false。没有获得播放权限，没有媒体 URL；未证明一定需要登录／WebKit。",
+      "lastVerifiedAt": "2026-12-04",
+      "verificationPhase": "B3.5",
+      "previousB34Attempts": "播放线路1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。"
     },
     {
       "episodes": "NOT TESTED",
@@ -208,7 +234,9 @@
       "search": "FAIL",
       "transport": "NOT TESTED",
       "version": "1.1",
-      "investigation": "搜索 HTTP 500，属于服务端请求失败；未进入章节/媒体。"
+      "investigation": "搜索 HTTP 500，属于服务端请求失败；未进入章节/媒体。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
       "attempts": "播放线路1: media=PASS mpv=FAIL | 播放线路2: media=PASS mpv=PASS",
@@ -225,7 +253,10 @@
       "search": "PASS",
       "transport": "PASS",
       "version": "2.4",
-      "investigation": "公开 Artplayer 配置中为静态 HLS 字面量；第一线路 CDN HTTP 403，第二线路 bfikuncdn.com 实际 MPV 播放成功，不能将全部线路都标 PASS。"
+      "investigation": "公开 Artplayer 配置中为静态 HLS 字面量；第一线路 CDN HTTP 403，第二线路 bfikuncdn.com 实际 MPV 播放成功，不能将全部线路都标 PASS。",
+      "lastVerifiedAt": "2026-12-04",
+      "verificationPhase": "B3.5",
+      "previousB34Attempts": "播放线路1: media=PASS mpv=FAIL | 播放线路2: media=PASS mpv=PASS"
     },
     {
       "episodes": "NOT TESTED",
@@ -237,10 +268,12 @@
       "search": "FAIL",
       "transport": "NOT TESTED",
       "version": "1.4",
-      "investigation": "搜索接口 HTTP 404，后续阶段未测试。"
+      "investigation": "搜索接口 HTTP 404，后续阶段未测试。",
+      "lastVerifiedAt": "2026-12-03",
+      "verificationPhase": "B3.4"
     },
     {
-      "attempts": "稀饭新番主线-2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 稀饭备用-1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
+      "attempts": "稀饭新番主线-2: 来源运行能力未支持：xfdmnext play API 429 / rate_limited | 稀饭备用-1: 来源运行能力未支持：xfdmnext play API 429 / rate_limited",
       "episodeCount": "16",
       "episodes": "PASS",
       "matchedTitle": "学生会也有洞！",
@@ -249,14 +282,17 @@
       "name": "xfdmnext",
       "overall": "PARTIAL",
       "query": "学生会也有洞",
-      "reason": "媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
+      "reason": "来源请求受到限流：HTTP 429/rate_limited。",
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.1",
-      "investigation": "现有 Supabase 章节 API 返回 sources/episode IDs，没有媒体 URL；Next 页面数据也未提供支持的直链，播放 RPC 待验证。没有复制公开规则中的 apikey 到报告。"
+      "investigation": "B3.5：找到并实际调用官方前端的 issue-web-playback，使用已安装规则的请求头；HTTP 429/rate_limited。没有成功 URL，未证明匿名权限足够或一定需要登录。随后添加 typed rate-limit stop，未重复请求限流服务。",
+      "lastVerifiedAt": "2026-12-04",
+      "verificationPhase": "B3.5",
+      "previousB34Attempts": "稀饭新番主线-2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 稀饭备用-1: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。"
     },
     {
-      "attempts": "播放线路1: 媒体解析协议尚未支持：yyds.wuzhoupai.com 仅提供不透明播放器参数，需要专用 HTTP 协议解析；不能由此认定必须使用 WebKit。 | 播放线路2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路3: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路4: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
+      "attempts": "首线首集：pinned asset / WASM / signing / RPC / protobuf / outer AES PASS; media-json FAIL code=6",
       "episodeCount": "38",
       "episodes": "PASS",
       "matchedTitle": "脑洞学生会",
@@ -265,11 +301,14 @@
       "name": "AGE",
       "overall": "PARTIAL",
       "query": "学生会也有洞",
-      "reason": "媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。",
+      "reason": "AGE 解析失败：media-json，code=6",
       "search": "PASS",
       "transport": "NOT TESTED",
       "version": "1.6",
-      "investigation": "1.6 加载、搜索《脑洞学生会》、5 线路共 38 集正常。首线路首集 iframe HTTP 200，外部脚本使用 application/x-protobuf、Ticket/Time/Version/Sign、RequestData/ResponseData 与加解密。阻塞在该 HTTP 协议的构造/响应还原，未请求/解码成功，不等于证明必须 WebKit。"
+      "investigation": "B3.5：App 内 pinned Go/WASM 初始化、固定资料 round-trip、真实 HTTP 200/protobuf Status=1 Code=6 与外层 AES 成功；内层 hxm_aesdecrypt 返回空字串，media-json FAIL。没有媒体 URL／MPV，尚未确认内层协议差异根因；不是已证明必须 WebKit。",
+      "lastVerifiedAt": "2026-12-04",
+      "verificationPhase": "B3.5",
+      "previousB34Attempts": "播放线路1: 媒体解析协议尚未支持：yyds.wuzhoupai.com 仅提供不透明播放器参数，需要专用 HTTP 协议解析；不能由此认定必须使用 WebKit。 | 播放线路2: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路3: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。 | 播放线路4: 媒体 URL 无法取得：页面没有可识别的静态媒体。尚不能断定需要 JavaScript。"
     }
   ],
   "finalVerifiedRegression": [
@@ -305,5 +344,76 @@
       "transport": "PASS",
       "version": "2.4"
     }
-  ]
+  ],
+  "lastFullAuditAt": "2026-12-03",
+  "baseCommit": "7257498595bfea4a5b99b08679ac62ce0eafe758",
+  "b35Verification": {
+    "date": "2026-12-04",
+    "testedSources": [
+      "AGE",
+      "sorani",
+      "xfdmnext",
+      "giriGiriLove",
+      "MXdm"
+    ],
+    "newEndToEndPassSources": [],
+    "endToEndPassCount": 2,
+    "controlledTests": {
+      "passed": 31,
+      "failed": 0,
+      "scope": "16 existing compatibility + 7 runtime + 8 network/AST"
+    },
+    "simulatorSDKBuild": "BUILD SUCCEEDED",
+    "deviceSDKBuild": "BUILD SUCCEEDED",
+    "liveRun": {
+      "testAGEFirstRoute": "FAIL",
+      "testVerifiedPlaybackSources": "PASS",
+      "xcodebuildResult": "TEST FAILED"
+    },
+    "age": {
+      "version": "1.6",
+      "route": "first",
+      "episode": "first",
+      "scriptPin": "PASS",
+      "wasmInstance": "PASS",
+      "fixtureCryptoRoundTrip": "PASS",
+      "rpcHTTP": 200,
+      "protobufStatus": 1,
+      "protobufCode": 6,
+      "outerAES": "PASS",
+      "outerHexLength": 384,
+      "innerDecryptedLength": 0,
+      "mediaJSON": "FAIL",
+      "mediaURL": "FAIL",
+      "mpv": "NOT TESTED"
+    },
+    "sorani": {
+      "playAPIHTTP": 200,
+      "apiCode": 200,
+      "canPlay": false,
+      "mediaURL": "FAIL"
+    },
+    "xfdmnext": {
+      "playAPIHTTP": 429,
+      "error": "rate_limited",
+      "mediaURL": "FAIL"
+    },
+    "unreviewedRemoteEval": "UNSUPPORTED / rejected",
+    "hardCPUInterrupt": "UNSUPPORTED with public JSC API",
+    "perContextHeapQuota": "UNSUPPORTED",
+    "unsupportedBrowserFeatures": [
+      "Service Worker",
+      "Worker",
+      "WebSocket",
+      "MSE",
+      "EME",
+      "blob URL",
+      "WebRTC",
+      "IndexedDB",
+      "Browser Login",
+      "CAPTCHA"
+    ],
+    "humanAudioAcceptance": "NOT TESTED",
+    "appleTVDeviceRuntimeAcceptance": "NOT TESTED"
+  }
 }

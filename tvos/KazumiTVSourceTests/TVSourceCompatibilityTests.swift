@@ -222,8 +222,8 @@ final class TVSourceCompatibilityTests: XCTestCase {
     }
 }
 
-private final class StubProtocol: URLProtocol, @unchecked Sendable {
-    enum Reply { case response(Int, [String: String], Data), redirect(URL, [String: String]) }
+final class StubProtocol: URLProtocol, @unchecked Sendable {
+    enum Reply { case response(Int, [String: String], Data), redirect(URL, [String: String], status: Int = 302) }
     static let handler = OSAllocatedUnfairLock<(@Sendable (URLRequest) throws -> Reply)?>(initialState: nil)
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -236,8 +236,8 @@ private final class StubProtocol: URLProtocol, @unchecked Sendable {
                 client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
                 client?.urlProtocol(self, didLoad: data)
                 client?.urlProtocolDidFinishLoading(self)
-            case let .redirect(url, headers):
-                let response = HTTPURLResponse(url: request.url!, statusCode: 302, httpVersion: "HTTP/1.1", headerFields: headers.merging(["Location": url.absoluteString]) { _, new in new })!
+            case let .redirect(url, headers, status):
+                let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers.merging(["Location": url.absoluteString]) { _, new in new })!
                 var next = request; next.url = url
                 client?.urlProtocol(self, wasRedirectedTo: next, redirectResponse: response)
             }

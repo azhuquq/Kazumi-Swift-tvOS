@@ -190,7 +190,7 @@ struct TVEpisodesView: View {
         resolution = Task { @MainActor in
             defer { resolving = false }
             do {
-                var request = try await TVStaticMediaResolver().resolve(plugin: plugin, raw: road.data[index],
+                var request = try await TVSourceResolver().resolve(plugin: plugin, raw: road.data[index],
                                                                        title: subject.displayName, episode: episodeName(road, index))
                 try Task.checkCancellation()
                 request.seriesTitle = subject.displayName

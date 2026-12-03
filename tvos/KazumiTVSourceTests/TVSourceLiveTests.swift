@@ -22,6 +22,32 @@ final class TVSourceLiveTests: XCTestCase {
         try await audit(plugins, outputName: "b34-verified-regression.json")
     }
 
+    func testAGEFirstRoute() async throws {
+        guard ProcessInfo.processInfo.environment["KAZUMI_SOURCE_AUDIT"] == "1" else { throw XCTSkip("Live audit is opt-in") }
+        let plugin = try XCTUnwrap(TVRulesStore().plugins.first { $0.name == "AGE" && $0.version == "1.6" })
+        let engine = RuleEngine(requestExecutor: TVRuleExecutor(stage: "b35-age"))
+        let search = try await engine.search(RuleExecutionConfig(plugin: plugin), keyword: "学生会也有洞")
+        let match = try XCTUnwrap(search.response.data.first)
+        let chapters = try await engine.queryChapters(RuleExecutionConfig(plugin: plugin), source: match.src)
+        let raw = try XCTUnwrap(chapters.roads.first?.data.first)
+        print("B35_AGE search=PASS episodes=PASS version=\(plugin.version) routes=\(chapters.roads.count)")
+        do {
+            let request = try await TVSourceResolver().resolve(plugin: plugin, raw: raw, title: match.name, episode: "01")
+            print("B35_AGE media=PASS host=\(request.url.host ?? "unknown")")
+            let played = try await play(request)
+            print("B35_AGE mpv=\(played ? "PASS" : "FAIL")")
+            XCTAssertTrue(played)
+        } catch {
+            print("B35_AGE failure=" + TVRuleFailure.describe(error))
+            throw error
+        }
+    }
+
+    func testPriorityProviders() async throws {
+        guard ProcessInfo.processInfo.environment["KAZUMI_SOURCE_AUDIT"] == "1" else { throw XCTSkip("Live audit is opt-in") }
+        try await audit(TVRulesStore().plugins.filter { ["sorani", "xfdmnext"].contains($0.name) }, outputName: "b35-priority-matrix.json")
+    }
+
     private func audit(_ plugins: [Plugin], outputName: String) async throws {
         var rows: [[String: String]] = []
         for plugin in plugins {
@@ -53,7 +79,7 @@ final class TVSourceLiveTests: XCTestCase {
                 for road in trace.roads.prefix(4) {
                     guard let raw = road.data.first else { continue }
                     do {
-                        let request = try await TVStaticMediaResolver().resolve(plugin: plugin, raw: raw, title: match.name, episode: "01")
+                        let request = try await TVSourceResolver().resolve(plugin: plugin, raw: raw, title: match.name, episode: "01")
                         row["media"] = "PASS"; row["mediaHost"] = request.url.host ?? "local"
                         row["transport"] = "PARTIAL"
                         let result = try await play(request)
@@ -68,6 +94,7 @@ final class TVSourceLiveTests: XCTestCase {
                         attempts.append("\(road.name): " + TVRuleFailure.describe(error))
                         if row["media"] != "PASS" { row["media"] = "FAIL" }
                         row["reason"] = TVRuleFailure.describe(error)
+                        if case TVJavaScriptError.rateLimited = error { break }
                     }
                 }
                 row["attempts"] = attempts.joined(separator: " | ")

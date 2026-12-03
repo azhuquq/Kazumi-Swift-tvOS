@@ -116,3 +116,13 @@ Tracks 目前驗收入口、單音軌勾選及 Subtitle Off；多音軌／獨立
 靜態適配新增有限播放器 URL 字面量、MacCMS 播放頁跳轉、六層上限、JSON／MIME 與保留簽名 query；播放頁 HTTP 有每次解析的記憶體 Set-Cookie jar、Referer／UA 與跨 origin 頭隔離。沒有執行任意網頁 JS，沒有改共享 iOS 規則引擎、MPV Core 或 B3.3 Router／Bridge。AGE 首線定位到 Ticket／簽章／protobuf 加解密協議，仍未取得媒體；不再以此直接斷言必須 WebKit。
 
 完整 [17 來源矩陣與根因](TrackB34.md)、[JSON 結果](SourceCompatibility.json)、[測試指令](KazumiTVSourceTests/README.md)。受控測試與 opt-in Simulator MPV 回歸已有證據；真機及人工聽音未驗收。Original 仍為預設，Shell 仍為 Experimental；本輪未 Commit／Push。
+
+## B3.5 本機 JavaScript Runtime
+
+正式來源入口已使用 `TVSourceResolver`：既有直鏈／靜態解析優先，其後是 Provider Adapter 與受限 JavaScript 資料表達式。JSContext、fetch／XHR、Cookie jar、基本 DOM 與固定雜湊 script 都在 tvOS App 內，沒有 Mac／LAN／雲端瀏覽器 Helper。沒有修改 MPV 或 AVKit Bridge，Original 仍為預設。
+
+31 項受控測試通過，Simulator／Device SDK App 編譯成功，giriGiriLove／MXdm 第二線路實際 MPV 回歸通過。**AGE 尚未播放成功**：已實際執行 pinned Go/WASM、簽章、protobuf POST 與外層 AES；Code 6 回應的內層解密為空，未取得媒體 URL。sorani 播放 API canPlay=false；xfdmnext 播放 API HTTP 429/rate_limited。沒有新增端到端 PASS 來源。
+
+公開 JSContext 沒有可用的硬 CPU 中斷／每 Context heap quota；計時器不構成 sandbox。未審查的完整遠端腳本預設拒絕，動態 script 需要明確 pin，AGE 固定資產仍沒有硬 CPU／heap 保證。DOM／網路是受限子集；Service Worker、MSE／EME、WebSocket、blob、WebRTC、IndexedDB、CAPTCHA／Browser Login 未支援。真機／人工聽音未驗收。
+
+詳見 [B3.5 實作、能力邊界與失敗證據](TrackB35.md)、[分階段來源矩陣](SourceCompatibility.json)。沒有自動 Commit／Push。
