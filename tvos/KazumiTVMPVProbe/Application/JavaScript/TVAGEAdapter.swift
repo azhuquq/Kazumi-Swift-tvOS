@@ -6,6 +6,21 @@ import Fuzi
 struct TVAGEAdapter: Sendable {
     static let assetSHA256 = "17e4607113d655a299df52fb8d4e3456dd466ccaf74fc32b98f30d43f97bb7a3"
 
+    enum FailureReason: String, Sendable {
+        case wasmInitializationFailed, goRuntimeFailed
+        case decryptFunctionMissing, decryptInputInvalid, decryptFunctionFailed
+        case decryptReturnedEmpty, decryptReturnedUnexpectedType, decryptReturnedPromise
+        case decryptedJSONInvalid, decryptedPayloadInvalid, mediaURLMissing, mediaURLInvalid
+        case cryptoFunctionMissing, cryptoFunctionFailed, cryptoReturnedUnexpectedType
+        case assetLoadFailed, requestFailed, protobufInvalid, outerDecryptionFailed, providerFailed
+    }
+
+    struct ContractFailure: LocalizedError {
+        let reason: FailureReason
+        let code: Int
+        var errorDescription: String { "AGE 解析失败：\(reason.rawValue)，code=\(code)" }
+    }
+
     func resolve(page: TVMediaPage, plugin: Plugin, cookies: TVCookieJar) async throws -> URL? {
         guard plugin.name == "AGE", page.url.host == "yyds.wuzhoupai.com", page.url.port == 8443 else { return nil }
         let document = try HTMLDocument(string: page.text)
@@ -41,59 +56,173 @@ struct TVAGEAdapter: Sendable {
         environment.timeout = 30
         let network = TVJavaScriptNetworkBridge(policy: TVJavaScriptNetworkPolicy(origins: [TVJavaScriptNetworkPolicy.origin(page.url), TVJavaScriptNetworkPolicy.origin(asset)]), cookies: cookies)
         let raw = try await TVJavaScriptRuntime().evaluate(adapter: "const config=" + input + ";\n" + Self.adapter, environment: environment, network: network)
-        guard let value = try JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any] else { throw TVJavaScriptError.invalidResult }
-        let stage = value["stage"] as? String ?? "unknown"
+        return try Self.mediaURL(from: raw)
+    }
+
+    /// Only fixed categories and bounded scalar diagnostics may reach normal logs or UI errors.
+    static func mediaURL(from raw: String) throws -> URL {
+        guard let value = (try? JSONSerialization.jsonObject(with: Data(raw.utf8))) as? [String: Any] else { throw TVJavaScriptError.invalidResult }
         let code = value["code"] as? Int ?? -1
-        TVTrace.log(plugin.name, "native-provider", "stage=\(stage) code=\(code)")
+        let stages: Set<String> = ["asset", "wasm", "go-runtime", "crypto", "sign", "rpc", "HTTP", "protobuf", "RPC status", "metadata", "outer-aes", "wasm-aes", "media-json", "media-url", "media"]
+        let stage = (value["stage"] as? String).flatMap { stages.contains($0) ? $0 : nil } ?? "unknown"
+        let url = (value["url"] as? String).flatMap { TVMediaDocument.webURL($0) }
+        let failure = (value["failure"] as? String).flatMap(FailureReason.init(rawValue:)) ??
+            (stage == "media" && url == nil ? .mediaURLInvalid : nil)
+        TVTrace.log("AGE", "native-provider", "stage=\(stage) code=\(code) failure=\(failure?.rawValue ?? "none")")
         if let diagnostic = value["diagnostic"] as? [String: Any] {
-            // Only types, lengths and fixed-fixture equality; never decrypted content or secret inputs.
-            TVTrace.log(plugin.name, "codec-diagnostic", "string=\(diagnostic["string"] as? Bool ?? false) length=\(diagnostic["length"] as? Int ?? -1) jsonShape=\(diagnostic["jsonShape"] as? Bool ?? false) roundTrip=\(diagnostic["roundTrip"] as? Bool ?? false) outerLength=\(diagnostic["outerLength"] as? Int ?? -1) outerHex=\(diagnostic["outerHex"] as? Bool ?? false) outerWhitespace=\(diagnostic["outerWhitespace"] as? Bool ?? false)")
+            let types: Set<String> = ["notCalled", "string", "null", "undefined", "promise", "number", "object", "boolean", "function", "symbol", "bigint"]
+            let states: Set<String> = ["notStarted", "starting", "started", "completed", "failed"]
+            let type = (diagnostic["returnType"] as? String).flatMap { types.contains($0) ? $0 : nil } ?? "unknown"
+            let runtime = (diagnostic["runtimeState"] as? String).flatMap { states.contains($0) ? $0 : nil } ?? "unknown"
+            let length = (diagnostic["returnLength"] as? Int).flatMap { (0...8 * 1024 * 1024).contains($0) ? $0 : nil } ?? -1
+            TVTrace.log("AGE", "codec-diagnostic", "runtime=\(runtime) type=\(type) null=\(diagnostic["returnedNull"] as? Bool ?? false) undefined=\(diagnostic["returnedUndefined"] as? Bool ?? false) length=\(length) jsonParsed=\(diagnostic["jsonParsed"] as? Bool ?? false)")
         }
-        guard let url = (value["url"] as? String).flatMap({ TVMediaDocument.webURL($0) }) else {
+        if let failure { throw ContractFailure(reason: failure, code: code) }
+        guard let url else {
             throw TVJavaScriptError.providerFailure("AGE", stage, code)
         }
         return url
     }
 
+    // Shared by the real adapter and synthetic XCTest fixtures; no test-only runtime switches.
+    static let decryptionContract = #"""
+    class AGEContractFault extends Error {
+      constructor(reason){super(reason);this.reason=reason;}
+    }
+    class AGEProtocolContract {
+      constructor(){
+        this.stage='asset';this.code=-1;
+        this.diagnostic={runtimeState:'notStarted',returnType:'notCalled',returnedNull:false,returnedUndefined:false,returnLength:null,jsonParsed:false};
+        this.runtimeFailure=new Promise((_,reject)=>{this.rejectRuntime=reject});
+      }
+      fail(reason){throw new AGEContractFault(reason)}
+      startGo(runtime,instance){
+        this.stage='go-runtime';this.diagnostic.runtimeState='starting';
+        try{
+          if(!runtime||typeof runtime.run!=='function')this.fail('goRuntimeFailed');
+          const lifetime=runtime.run(instance);
+          if(!lifetime||typeof lifetime.then!=='function')this.fail('goRuntimeFailed');
+          this.diagnostic.runtimeState='started';
+          // Observe the lifetime; do not await it before calling the registered functions.
+          Promise.resolve(lifetime).then(
+            ()=>{if(this.diagnostic.runtimeState!=='failed')this.diagnostic.runtimeState='completed'},
+            ()=>{this.diagnostic.runtimeState='failed';this.rejectRuntime(new AGEContractFault('goRuntimeFailed'))}
+          );
+        }catch{
+          this.diagnostic.runtimeState='failed';this.fail('goRuntimeFailed');
+        }
+      }
+      cryptoString(name,input){
+        const fn=globalThis[name];
+        if(typeof fn!=='function')this.fail('cryptoFunctionMissing');
+        let value;try{value=fn(input)}catch{this.fail('cryptoFunctionFailed')}
+        if(value instanceof Promise)Promise.prototype.then.call(value,()=>{},()=>{});
+        if(typeof value!=='string')this.fail('cryptoReturnedUnexpectedType');
+        return value;
+      }
+      decryptPayload(clear){
+        this.stage='wasm-aes';
+        const decrypt=globalThis.hxm_aesdecrypt;
+        if(typeof decrypt!=='function')this.fail('decryptFunctionMissing');
+        if(typeof clear!=='string')this.fail('decryptInputInvalid');
+        // Pass the exact outer-decrypted string. No trim/encoding conversion and no await.
+        let decrypted;try{decrypted=decrypt(clear)}catch{this.fail('decryptFunctionFailed')}
+        const d=this.diagnostic;
+        d.returnedNull=decrypted===null;d.returnedUndefined=decrypted===undefined;
+        d.returnType=decrypted===null?'null':typeof decrypted;
+        if(decrypted instanceof Promise){
+          d.returnType='promise';
+          // Consume rejection without adopting the result as an asynchronous decrypt operation.
+          Promise.prototype.then.call(decrypted,()=>{},()=>{});
+          this.fail('decryptReturnedPromise');
+        }
+        if(typeof decrypted!=='string')this.fail('decryptReturnedUnexpectedType');
+        d.returnLength=decrypted.length;
+        if(decrypted.length===0)this.fail('decryptReturnedEmpty');
+        this.stage='media-json';
+        let info;try{info=JSON.parse(decrypted)}catch{this.fail('decryptedJSONInvalid')}
+        d.jsonParsed=true;
+        if(info===null||typeof info!=='object'||Array.isArray(info))this.fail('decryptedPayloadInvalid');
+        if(!Object.prototype.hasOwnProperty.call(info,'url')||typeof info.url!=='string'||info.url.length===0)this.fail('mediaURLMissing');
+        return info;
+      }
+      async execute(work){
+        try{
+          const value=await Promise.race([work(),this.runtimeFailure]);
+          if(this.diagnostic.runtimeState==='failed')this.fail('goRuntimeFailed');
+          return {...value,code:this.code,diagnostic:this.diagnostic};
+        }catch(error){
+          // A known Go rejection wins over a secondary missing-function/contract symptom.
+          const fallback={'asset':'assetLoadFailed','wasm':'wasmInitializationFailed','rpc':'requestFailed','protobuf':'protobufInvalid','outer-aes':'outerDecryptionFailed'};
+          const reason=this.diagnostic.runtimeState==='failed'?'goRuntimeFailed':
+            error instanceof AGEContractFault?error.reason:fallback[this.stage]||'providerFailed';
+          return {stage:this.stage,code:this.code,failure:reason,diagnostic:this.diagnostic};
+        }
+      }
+    }
+    """#
+
+    // Identity derives from the same navigator UA that the Native transport receives from the environment.
+    // The optional nibble supplier makes all UUID variant cases deterministic in XCTest.
+    static let requestIdentity = #"""
+    const AGERequestIdentity={
+      uuid(nextNibble){
+        if(nextNibble===undefined){
+          const bytes=crypto.getRandomValues(new Uint8Array(16));let index=0;
+          nextNibble=()=>{const offset=index++;return (bytes[offset>>>1]>>((offset&1)===0?4:0))&15};
+        }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,token=>{
+          const r=nextNibble();
+          if(!Number.isInteger(r)||r<0||r>15)throw new Error('invalid UUID nibble');
+          return (token==='x'?r:((r&3)|8)).toString(16);
+        });
+      },
+      flags(userAgent){
+        const Isios=/iPad|iPhone|iPod/i.test(userAgent);
+        const Iswap=/iPad|iPhone|Android|Linux|iPod|SymbianOS|Windows Phone/i.test(userAgent);
+        return {Isios,Iswap,wap:Iswap?'1':'0',ios:Isios?'1':'0'};
+      }
+    };
+    """#
+
     // Independently authored protocol orchestration. Remote signing functions remain in the pinned asset/WASM.
-    private static let adapter = #"""
-    let stage='asset',responseCode=-1,diagnostic;
+    static let adapter = decryptionContract + "\n" + requestIdentity + #"""
+
+    const age=new AGEProtocolContract();
     const note=name=>__tv_codec('stage',{name});
-    try {
+    return await age.execute(async()=>{
       for(const name of ['Api','Ticket','Ref','Time','Version','Vurl','Domain','Host'])globalThis[name]=config[name];
-      globalThis.Isios=false;globalThis.Iswap=false;
-      await __tv_loadReviewedScript(config.asset);note('asset-loaded');stage='wasm';
-      if(typeof WebAssembly!=='object')return {stage:'WebAssembly unsupported'};
+      const identity=AGERequestIdentity.flags(navigator.userAgent);
+      globalThis.Isios=identity.Isios;globalThis.Iswap=identity.Iswap;
+      await __tv_loadReviewedScript(config.asset);note('asset-loaded');age.stage='wasm';
+      if(typeof WebAssembly!=='object')age.fail('wasmInitializationFailed');
       const packed=__tv_codec('unpackWasm',{packed:globalThis.__wp});
       const wasm=Uint8Array.from(atob(packed),c=>c.charCodeAt(0));
       const instance=new WebAssembly.Instance(new WebAssembly.Module(wasm),go.importObject);
-      note('wasm-instantiated');stage='crypto';
-      go.run(instance).catch(()=>{});
-      if(typeof hxm_encrypt!=='function'||typeof hxm_aesencrypt!=='function'||typeof hxm_aesdecrypt!=='function')return {stage:'crypto exports missing'};
-      note('crypto-ready');stage='sign';
-      const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
-      const uuid=id.slice(0,8)+'-'+id.slice(8,12)+'-4'+id.slice(13,16)+'-a'+id.slice(17,20)+'-'+id.slice(20);
-      const params=String(hxm_aesencrypt(JSON.stringify({url:hxm_encrypt(config.Vurl),wap:'0',ios:'0',host:config.Host,referer:config.Ref,time:config.Time}))).toUpperCase();
-      const signature=String(hxm_aesencrypt([config.Host,uuid,config.Time,config.Version,params].join(' | '))).toUpperCase();
+      note('wasm-instantiated');age.startGo(go,instance);
+      age.stage='crypto';
+      if(typeof hxm_encrypt!=='function'||typeof hxm_aesencrypt!=='function')age.fail('cryptoFunctionMissing');
+      if(typeof hxm_aesdecrypt!=='function')age.fail('decryptFunctionMissing');
+      note('crypto-ready');age.stage='sign';
+      const uuid=AGERequestIdentity.uuid();
+      const params=age.cryptoString('hxm_aesencrypt',JSON.stringify({url:age.cryptoString('hxm_encrypt',config.Vurl),wap:identity.wap,ios:identity.ios,host:config.Host,referer:config.Ref,time:config.Time})).toUpperCase();
+      const signature=age.cryptoString('hxm_aesencrypt',[config.Host,uuid,config.Time,config.Version,params].join(' | ')).toUpperCase();
       const writer=Writer.create();RequestData.encode({Params:params},writer);
-      stage='rpc';
+      age.stage='rpc';
       const response=await fetch(config.Api+'/report-uuid/'+uuid,{method:'POST',headers:{
         'Content-Type':'application/x-protobuf','Accept':'application/x-protobuf','Video-Parse-Time':config.Time,
         'Video-Parse-Version':config.Version,'Video-Parse-Sign':signature,'Video-Parse-Ticket':config.Ticket},body:writer.finish()});
-      note('rpc-http');if(!response.ok)return {stage:'HTTP',code:response.status};
-      stage='protobuf';const message=ResponseData.decode(new Uint8Array(await response.arrayBuffer()));responseCode=message.Code??0;note('protobuf-decoded');
+      note('rpc-http');if(!response.ok){age.code=response.status;return {stage:'HTTP'}};
+      age.stage='protobuf';const message=ResponseData.decode(new Uint8Array(await response.arrayBuffer()));age.code=message.Code??0;note('protobuf-decoded');
       if(message.Status!==1)return {stage:'RPC status',code:message.Code};
-      stage='metadata';
+      age.stage='metadata';
       const meta=message.Code===10?(document.querySelector('meta[http-equiv="Content-Type"]')?.id||'')+(document.querySelector('meta[name="viewport"]')?.id||''):'';
       const material=__tv_codec('md5',{text:String(message.Code)+(message.Code===10?meta.replace('viewport',''):'')+message.Appkey+message.Version});
-      stage='outer-aes';const clear=__tv_codec('aesCBC',{hex:message.Data,material});
-      stage='wasm-aes';const decrypted=hxm_aesdecrypt(clear);
-      stage='media-json';
-      diagnostic={string:typeof decrypted==='string',length:typeof decrypted==='string'?decrypted.length:-1,jsonShape:typeof decrypted==='string'&&decrypted.trim().startsWith('{'),roundTrip:hxm_aesdecrypt(hxm_aesencrypt('{"fixture":"only"}'))==='{\"fixture\":\"only\"}',outerLength:clear.length,outerHex:/^[0-9a-fA-F]+$/.test(clear),outerWhitespace:/\s/.test(clear)};
-      const info=JSON.parse(decrypted);
-      stage='media-url';
-      const url=decodeURIComponent(message.Code===10?hxm_decrypt(info.url):info.url);
+      age.stage='outer-aes';const clear=__tv_codec('aesCBC',{hex:message.Data,material});
+      const info=age.decryptPayload(clear);
+      age.stage='media-url';
+      const url=decodeURIComponent(message.Code===10?age.cryptoString('hxm_decrypt',info.url):info.url);
       note('media-decoded');return {stage:'media',url,type:info.type};
-    } catch { return {stage,code:responseCode,diagnostic}; }
+    });
     """#
 }
