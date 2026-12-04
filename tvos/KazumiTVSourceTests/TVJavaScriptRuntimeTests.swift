@@ -1,4 +1,5 @@
 import XCTest
+import CryptoKit
 @testable import KazumiTVMPVProbe
 
 final class TVJavaScriptRuntimeTests: XCTestCase {
@@ -204,7 +205,7 @@ final class TVJavaScriptRuntimeTests: XCTestCase {
         try assertAGEFailure(raw, .goRuntimeFailed)
     }
 
-    private func ageProtocolFixture(wasm: String = "AGFzbQEAAAA=") -> String {
+    private func ageProtocolFixture(wasm: String = "AGFzbQEAAAA=", expectedMaterial: String = "6syntheticfixture") -> String {
         // Empty local WASM module + mocked codec/protobuf/network boundaries. No AGE asset is executed.
         #"""
         const config={Api:'https://page.example',Ticket:'synthetic',Ref:'synthetic',Time:'synthetic',Version:'synthetic',Vurl:'synthetic',Domain:'page.example',Host:'page.example',asset:'https://page.example/fixture.js'};
@@ -224,14 +225,14 @@ final class TVJavaScriptRuntimeTests: XCTestCase {
         const __tv_codec=(op,args)=>{
           if(op==='unpackWasm')return '\#(wasm)';
           if(op==='stage')return true;
-          if(op==='md5'){if(args.text!=='6syntheticfixture')throw new Error('material changed');return 'synthetic-material-not-a-key'};
+          if(op==='md5'){if(args.text!=='\#(expectedMaterial)')throw new Error('material changed');return 'synthetic-material-not-a-key'};
           if(op==='aesCBC')return ' raw synthetic input ';
           throw new Error('unexpected fixture codec operation');
         };
         const Writer={create:()=>({finish:()=>new Uint8Array([0])})};
         const RequestData={encode:()=>{}};
         const ResponseData={decode:()=>({Status:1,Code:6,Appkey:'synthetic',Version:'fixture',Data:'synthetic-wire'})};
-        const fetch=async()=>{calls.fetch++;calls.order.push('fetch');return {ok:true,arrayBuffer:async()=>new ArrayBuffer(0)}};
+        const fetch=async()=>{calls.fetch++;calls.order.push('fetch');return {ok:true,arrayBuffer:async()=>new Uint8Array([0]).buffer}};
         """#
     }
 
@@ -411,6 +412,120 @@ final class TVJavaScriptRuntimeTests: XCTestCase {
             let flags = try XCTUnwrap(value["flags"] as? [String: Any])
             XCTAssertEqual(flags["Isios"] as? Bool, fixture.ios)
             XCTAssertEqual(flags["Iswap"] as? Bool, fixture.wap)
+        }
+    }
+
+    func testAGEReviewedProtobufDecoderAndResponseValidation() async throws {
+        // Optional local research asset: no download, bundling or execution of its WASM/bootstrap.
+        let asset = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent(".validation/b3-9/A14-decoded.js")
+        guard FileManager.default.isReadableFile(atPath: asset.path) else {
+            throw XCTSkip("Reviewed local A14 snapshot absent; standalone routing fixtures remain available")
+        }
+        let data = try Data(contentsOf: asset)
+        XCTAssertEqual(SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(), TVAGEAdapter.assetSHA256)
+        guard SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == TVAGEAdapter.assetSHA256 else { return }
+        let source = String(decoding: data, as: UTF8.self)
+        let start = try XCTUnwrap(source.range(of: "const RequestData = {"))
+        let codec = String(source[start.lowerBound...])
+        XCTAssertFalse(codec.contains("WebAssembly")); XCTAssertFalse(codec.contains("__wp"))
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: codec + "\n" + TVAGEAdapter.decryptionContract + "\n" + TVAGEAdapter.responseRouting + """
+
+            const bytes=new Uint8Array([8,1,18,1,97,26,1,118,32,6,42,2,97,97]);
+            const age=new AGEProtocolContract();const message=AGEResponseRouting.decode(bytes,age);
+            const failures=[];
+            for(const bad of [[],[10,0],[18,2,97],[34,0]]){
+              const test=new AGEProtocolContract();const result=await test.execute(async()=>AGEResponseRouting.decode(new Uint8Array(bad),test));
+              failures.push(result.failure);
+            }
+            const missing=new AGEProtocolContract();const missingResult=await missing.execute(async()=>AGEResponseRouting.decode(new Uint8Array([8,1,32,6,42,0]),missing));
+            return {message,failures,missing:missingResult.failure,
+              defaults:Object.keys(ResponseData.decode(new Uint8Array())).length,
+              request:Array.from(RequestData.encode({Params:'AA'},Writer.create()).finish())};
+            """, environment: TVBrowserEnvironment(url: page), network: network())
+        let value = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        let message = try XCTUnwrap(value["message"] as? [String: Any])
+        XCTAssertEqual(message["Status"] as? Int, 1); XCTAssertEqual(message["Code"] as? Int, 6)
+        XCTAssertEqual(message["Appkey"] as? String, "a"); XCTAssertEqual(message["Version"] as? String, "v")
+        XCTAssertEqual(message["Data"] as? String, "aa")
+        XCTAssertEqual(value["request"] as? [Int], [10, 2, 65, 65])
+        XCTAssertEqual(value["failures"] as? [String], ["responseEmpty", "protobufInvalid", "protobufInvalid", "protobufInvalid"])
+        XCTAssertEqual(value["missing"] as? String, "responseInvalid"); XCTAssertEqual(value["defaults"] as? Int, 0)
+    }
+
+    private func routedAGEFixture(setup: String = "", expectedMaterial: String = "6syntheticfixture",
+                                  html: String = "", ua: String = "Fixture Desktop") async throws -> [String: Any] {
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: ageProtocolFixture(expectedMaterial: expectedMaterial) + "\n" + setup +
+            "\nconst result=await (async()=>{\n" + TVAGEAdapter.adapter + "\n})();return {result,calls};",
+            environment: TVBrowserEnvironment(url: page, html: html, userAgent: ua), network: network())
+        return try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+    }
+
+    func testAGECode7StopsBeforeStatusAndDecryption() async throws {
+        for status in [0, 1] {
+            let value = try await routedAGEFixture(setup: "ResponseData.decode=()=>({Status:\(status),Code:7});")
+            let result = try XCTUnwrap(value["result"] as? [String: Any])
+            XCTAssertEqual(result["failure"] as? String, "responseExpired"); XCTAssertEqual(result["code"] as? Int, 7)
+            let calls = try XCTUnwrap(value["calls"] as? [String: Any])
+            XCTAssertEqual(calls["aesDecrypt"] as? Int, 0); XCTAssertEqual(calls["fetch"] as? Int, 1)
+        }
+    }
+
+    func testAGECode6FailureAndMissingResponseFields() async throws {
+        let failure = try await routedAGEFixture(setup: """
+            const start=go.run;go.run=function(...args){const p=start.apply(this,args);globalThis.hxm_aesdecrypt=()=>{calls.aesDecrypt++;return ''};return p};
+            """)
+        let result = try XCTUnwrap(failure["result"] as? [String: Any])
+        XCTAssertEqual(result["failure"] as? String, "decryptReturnedEmpty")
+        for expression in ["{Status:1,Code:6}", "{Status:1,Code:'6',Appkey:'synthetic',Version:'fixture',Data:'wire'}", "{Status:1,Code:6,Appkey:'synthetic',Version:'fixture',Data:42}"] {
+            let value = try await routedAGEFixture(setup: "ResponseData.decode=()=> (\(expression));")
+            let result = try XCTUnwrap(value["result"] as? [String: Any])
+            XCTAssertEqual(result["failure"] as? String, "responseInvalid")
+        }
+        let rejected = try await routedAGEFixture(setup: "ResponseData.decode=()=>({Status:0,Code:6});")
+        XCTAssertEqual((rejected["result"] as? [String: Any])?["failure"] as? String, "responseRejected")
+    }
+
+    func testAGECode10ExtraURLDecryptionAndEmptyGuard() async throws {
+        for empty in [false, true] {
+            let value = try await routedAGEFixture(setup: """
+                ResponseData.decode=()=>({Status:1,Code:10,Appkey:'synthetic',Version:'fixture',Data:'wire'});
+                const start=go.run;go.run=function(...args){
+                  const lifetime=start.apply(this,args);
+                  globalThis.hxm_decrypt=input=>{calls.urlDecrypt=(calls.urlDecrypt||0)+1;return \(empty ? "''" : "encodeURIComponent('https://media.example/extra.mp4')")};
+                  return lifetime;
+                };
+                """, expectedMaterial: "10firstsecondsyntheticfixture",
+                html: "<html><head><meta http-equiv='Content-Type' id='first'><meta name='viewport' id='viewportsecond'></head></html>")
+            let result = try XCTUnwrap(value["result"] as? [String: Any])
+            let calls = try XCTUnwrap(value["calls"] as? [String: Any])
+            XCTAssertEqual(calls["urlDecrypt"] as? Int, 1); XCTAssertEqual(calls["fetch"] as? Int, 1)
+            if empty { XCTAssertEqual(result["failure"] as? String, "mediaURLMissing") }
+            else {
+                XCTAssertNil(result["failure"]); XCTAssertEqual(result["route"] as? String, "media")
+                XCTAssertEqual(result["url"] as? String, "https://media.example/extra.mp4")
+            }
+        }
+    }
+
+    func testAGETypeAndPlayerRoutingPreservesPageSemantics() async throws {
+        let cases: [(String, String, Bool, String?)] = [
+            ("url", "unknown", false, "page"), ("hls", "dplayer", false, "media"),
+            ("m3u8", "h5", false, "media"), ("mp4", "h5player", true, "media"),
+            ("mp4", "h5player", false, nil), ("mp4", "ckplayer", false, nil),
+            ("mp4", "ckplayer", true, nil), ("hls", "unknown", true, nil)
+        ]
+        for (type, player, wap, route) in cases {
+            let raw = try await TVJavaScriptRuntime().evaluate(adapter: TVAGEAdapter.decryptionContract + "\n" + TVAGEAdapter.responseRouting + """
+
+                const age=new AGEProtocolContract();age.code=6;
+                return await age.execute(async()=>AGEResponseRouting.route({type:'\(type)',player:'\(player)'},'/wrapper.m3u8?url=https%3A%2F%2Fwrong.example%2Fmovie.m3u8',\(wap),age));
+                """, environment: TVBrowserEnvironment(url: page), network: network())
+            if let route {
+                let value = try TVAGEAdapter.resolution(from: raw, relativeTo: page)
+                XCTAssertEqual(value.destination.rawValue, route); XCTAssertEqual(value.type, type); XCTAssertEqual(value.player, player)
+                XCTAssertEqual(value.url.host, page.host, "Do not unwrap iframe query or treat its suffix as media")
+            } else { try assertAGEFailure(raw, .mediaRouteUnsupported) }
         }
     }
 }

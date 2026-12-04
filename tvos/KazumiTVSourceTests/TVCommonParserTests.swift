@@ -135,4 +135,57 @@ final class TVCommonParserTests: XCTestCase {
         XCTAssertEqual(owner.consumedCount, 1)
         print("B37_RESOLVER consumed=1 source=response format=hls headers-preserved=true")
     }
+
+    func testAGEPageRouteLoadsIframeBeforeConsumingHLSCandidate() async throws {
+        let frame = URL(string: "https://frame.example/player.m3u8?url=https%3A%2F%2Fwrong.example%2Ffake.m3u8")!
+        let code = "fetch('https://cdn.example/opaque?id=fixture').then(response=>response.text());"
+        let body = Data(manifest.utf8), target = media
+        let frameHTML = Data("<html><body><script>\(code)</script></body></html>".utf8)
+        StubProtocol.handler.withLock { $0 = { request in
+            switch request.url?.host {
+            case "page.example": return .response(200, ["Content-Type": "text/html"], Data("<html><body>protocol fixture</body></html>".utf8))
+            case "frame.example":
+                XCTAssertEqual(request.url, frame)
+                return .response(200, ["Content-Type": "text/html"], frameHTML)
+            case "cdn.example": return .response(200, ["Content-Type": "application/vnd.apple.mpegurl"], body)
+            default: XCTFail("Iframe query must not become the media target"); throw URLError(.badURL)
+            }
+        } }
+        let raw = String(decoding: try JSONSerialization.data(withJSONObject: ["stage": "page", "route": "page", "url": frame.absoluteString, "type": "url", "player": "unknown", "code": 6]), as: UTF8.self)
+        let route = try TVAGEAdapter.resolution(from: raw, relativeTo: page)
+        let owner = TVMediaObservationSink()
+        let reviewed = TVPageScriptPolicy(inlineSHA256: [TVPageScriptPolicy.hash(code)], pageOrigins: ["https://frame.example:443"], networkOrigins: ["https://cdn.example:443"], timeout: 2)
+        let resolver = TVSourceResolver(configuration: { let c = URLSessionConfiguration.ephemeral; c.protocolClasses = [StubProtocol.self]; return c },
+            pageScripts: ["AGE": reviewed], mediaSink: owner, ageProvider: { _, _, _ in route })
+        let plugin = Plugin(api: "5", name: "AGE", version: "1.6", userAgent: "AGE-routing-fixture", baseUrl: "https://page.example")
+        let request = try await resolver.resolve(plugin: plugin, raw: page.absoluteString, title: "Fixture", episode: "01")
+        XCTAssertEqual(request.url, target); XCTAssertEqual(request.httpHeaders["referer"], frame.absoluteString)
+        XCTAssertEqual(request.httpHeaders["user-agent"], "AGE-routing-fixture")
+        XCTAssertEqual(owner.consumedCount, 1, "Resolver must consume the real HLS response candidate, not iframe.src")
+    }
+
+    func testAGEExtensionlessMediaRouteKeepsURLAndRequiresMediaMIME() async throws {
+        let target = URL(string: "https://cdn.example/opaque?url=https%3A%2F%2Fwrong.example%2Ffake.m3u8")!
+        let raw = String(decoding: try JSONSerialization.data(withJSONObject: ["stage": "media", "route": "media", "url": target.absoluteString, "type": "hls", "player": "h5", "code": 6]), as: UTF8.self)
+        let route = try TVAGEAdapter.resolution(from: raw, relativeTo: page)
+        let referer = page.absoluteString
+        for isMedia in [true, false] {
+            StubProtocol.handler.withLock { $0 = { request in
+                if request.url?.host == "page.example" { return .response(200, ["Content-Type": "text/html"], Data("<html><body>protocol fixture</body></html>".utf8)) }
+                XCTAssertEqual(request.url, target, "Do not unwrap the protocol URL's nested query")
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Referer"), referer)
+                return .response(200, ["Content-Type": isMedia ? "application/vnd.apple.mpegurl" : "text/html", "Set-Cookie": "route_fixture=only; Path=/; Secure"], Data("fixture".utf8))
+            } }
+            let resolver = TVSourceResolver(configuration: { let c = URLSessionConfiguration.ephemeral; c.protocolClasses = [StubProtocol.self]; return c },
+                ageProvider: { _, _, _ in route })
+            let plugin = Plugin(api: "5", name: "AGE", version: "1.6", userAgent: "AGE-routing-fixture", baseUrl: "https://page.example")
+            if isMedia {
+                let request = try await resolver.resolve(plugin: plugin, raw: page.absoluteString, title: "Fixture", episode: "01")
+                XCTAssertEqual(request.url, target); XCTAssertEqual(request.httpHeaders["cookie"], "route_fixture=only")
+            } else {
+                do { _ = try await resolver.resolve(plugin: plugin, raw: page.absoluteString, title: "Fixture", episode: "01"); XCTFail("HTML is not protocol media") }
+                catch TVMediaError.mediaMissing { }
+            }
+        }
+    }
 }

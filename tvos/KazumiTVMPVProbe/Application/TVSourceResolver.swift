@@ -2,13 +2,17 @@ import Foundation
 
 /// All resolution is on this Apple TV. Real URLs, headers and cookies go exclusively to MPV.
 struct TVSourceResolver: Sendable {
+    typealias AGEProvider = @Sendable (TVMediaPage, Plugin, TVCookieJar) async throws -> TVAGEAdapter.Resolution?
     let configuration: @Sendable () -> URLSessionConfiguration
     let pageScripts: [String: TVPageScriptPolicy]
     let mediaSink: TVMediaObservationSink
+    let ageProvider: AGEProvider
 
     init(configuration: @escaping @Sendable () -> URLSessionConfiguration = { .ephemeral },
-         pageScripts: [String: TVPageScriptPolicy] = [:], mediaSink: TVMediaObservationSink = TVMediaObservationSink()) {
+         pageScripts: [String: TVPageScriptPolicy] = [:], mediaSink: TVMediaObservationSink = TVMediaObservationSink(),
+         ageProvider: @escaping AGEProvider = { try await TVAGEAdapter().resolve(page: $0, plugin: $1, cookies: $2) }) {
         self.configuration = configuration; self.pageScripts = pageScripts; self.mediaSink = mediaSink
+        self.ageProvider = ageProvider
     }
 
     func resolve(plugin original: Plugin, raw: String, title: String, episode: String) async throws -> TVPlaybackRequest {
@@ -47,12 +51,14 @@ struct TVSourceResolver: Sendable {
         let ua = PluginCookieStore.shared.userAgent(for: plugin.name) ?? fields["user-agent"] ?? "KazumiTV"
         var parent = URL(string: plugin.baseUrl) ?? page
         var visited = Set<URL>()
+        var explicitPage = false
         for _ in 0..<6 {
             try Task.checkCancellation()
             guard visited.insert(page).inserted else { throw TVMediaError.navigationLimit }
             var headers = fields
             if headers["referer"] == nil { headers["referer"] = parent.absoluteString }
-            let response = try await client.get(page, plugin: plugin, headers: headers)
+            let response = try await client.get(page, plugin: plugin, headers: headers, allowExtensionHeuristic: !explicitPage)
+            explicitPage = false
             if visited.count == 1 { session.didNavigateRoot(to: response.url) }
             if response.isMedia { return playback(response.url, parent: parent, headers: fields, cookies: cookies, title: title, episode: episode) }
             let network = TVJavaScriptNetworkBridge(policy: TVJavaScriptNetworkPolicy(origins: [TVJavaScriptNetworkPolicy.origin(response.url)]), cookies: cookies)
@@ -64,8 +70,23 @@ struct TVSourceResolver: Sendable {
                 guard let candidate = session.consumeFirst() else { throw CancellationError() }
                 return playback(candidate.url, parent: response.url, headers: fields, cookies: cookies, title: title, episode: episode)
             }
-            var provider = try await TVAGEAdapter().resolve(page: response, plugin: plugin, cookies: cookies)
-            if provider == nil { provider = try await TVSoraniAdapter().resolve(page: response, plugin: plugin, cookies: cookies) }
+            if let age = try await ageProvider(response, plugin, cookies) {
+                TVTrace.log(plugin.name, "provider-route", "destination=\(age.destination.rawValue) code=\(age.code)")
+                if age.destination == .page {
+                    parent = response.url; page = age.url; explicitPage = true; continue
+                }
+                // The protocol says media: preserve its URL, never unwrap a nested query as another source.
+                if TVMediaDocument.directMedia(age.url) == age.url {
+                    return playback(age.url, parent: response.url, headers: fields, cookies: cookies, title: title, episode: episode)
+                }
+                // Extensionless protocol media still needs an actual HTTP media MIME response.
+                var mediaHeaders = fields
+                if mediaHeaders["referer"] == nil { mediaHeaders["referer"] = response.url.absoluteString }
+                let media = try await client.get(age.url, plugin: plugin, headers: mediaHeaders, allowExtensionHeuristic: false)
+                guard media.isMedia else { throw TVMediaError.mediaMissing }
+                return playback(media.url, parent: response.url, headers: fields, cookies: cookies, title: title, episode: episode)
+            }
+            var provider = try await TVSoraniAdapter().resolve(page: response, plugin: plugin, cookies: cookies)
             if provider == nil { provider = try await TVXfdmNextAdapter().resolve(page: response, plugin: plugin, cookies: cookies) }
             if let provider {
                 if let media = TVMediaDocument.directMedia(provider) { return playback(media, parent: response.url, headers: fields, cookies: cookies, title: title, episode: episode) }

@@ -54,7 +54,7 @@ final class TVMediaPageClient: @unchecked Sendable {
             ["application/vnd.apple.mpegurl", "application/x-mpegurl", "application/dash+xml"].contains(mime)
     }
 
-    func get(_ url: URL, plugin: Plugin, headers: [String: String]) async throws -> TVMediaPage {
+    func get(_ url: URL, plugin: Plugin, headers: [String: String], allowExtensionHeuristic: Bool = true) async throws -> TVMediaPage {
         seed(url, plugin: plugin)
         let session = URLSession(configuration: configuration)
         defer { session.invalidateAndCancel() }
@@ -74,7 +74,7 @@ final class TVMediaPageClient: @unchecked Sendable {
         TVTrace.log(plugin.name, "media-page", "http=\(http.statusCode) contentType=\(http.mimeType ?? "unknown")")
         if http.statusCode == 401 { throw TVMediaError.loginRequired }
         let extensionIsMedia = ["m3u8", "mpd", "mp4", "m4v", "mov", "mkv", "webm", "ts"].contains((http.url ?? url).pathExtension.lowercased())
-        if (200..<300).contains(http.statusCode), Self.isMediaType(http.mimeType) || extensionIsMedia {
+        if (200..<300).contains(http.statusCode), Self.isMediaType(http.mimeType) || (allowExtensionHeuristic && extensionIsMedia) {
             // Headers are enough: do not download an entire extensionless MP4 to identify it.
             bytes.task.cancel()
             return TVMediaPage(text: "", url: response.url ?? url, isMedia: true)

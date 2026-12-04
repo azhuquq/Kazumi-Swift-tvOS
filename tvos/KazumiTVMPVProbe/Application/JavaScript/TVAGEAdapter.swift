@@ -23,6 +23,8 @@ struct TVAGEAdapter: Sendable {
         case decryptedJSONInvalid, decryptedPayloadInvalid, mediaURLMissing, mediaURLInvalid
         case cryptoFunctionMissing, cryptoFunctionFailed, cryptoReturnedUnexpectedType
         case assetLoadFailed, requestFailed, protobufInvalid, outerDecryptionFailed, providerFailed
+        case responseEmpty, responseExpired, responseRejected, responseInvalid
+        case mediaRouteUnsupported, mediaURLDecodeFailed
     }
 
     struct ContractFailure: LocalizedError {
@@ -31,7 +33,16 @@ struct TVAGEAdapter: Sendable {
         var errorDescription: String { "AGE 解析失败：\(reason.rawValue)，code=\(code)" }
     }
 
-    func resolve(page: TVMediaPage, plugin: Plugin, cookies: TVCookieJar) async throws -> URL? {
+    struct Resolution: Sendable, Equatable {
+        enum Destination: String, Sendable { case media, page }
+        let url: URL
+        let destination: Destination
+        let type: String?
+        let player: String?
+        let code: Int
+    }
+
+    func resolve(page: TVMediaPage, plugin: Plugin, cookies: TVCookieJar) async throws -> Resolution? {
         guard plugin.name == "AGE", page.url.host == "yyds.wuzhoupai.com", page.url.port == 8443 else { return nil }
         let document = try HTMLDocument(string: page.text)
         guard let asset = document.xpath("//script[@src]").compactMap({ $0.attr("src") }).compactMap({ URL(string: $0, relativeTo: page.url)?.absoluteURL })
@@ -67,18 +78,28 @@ struct TVAGEAdapter: Sendable {
         let policy = Self.httpPolicy(pageURL: page.url, assetURL: asset, inlineScripts: document.xpath("//script[not(@src)]").map(\.stringValue))
         let network = TVJavaScriptNetworkBridge(policy: policy, cookies: cookies)
         let raw = try await TVJavaScriptRuntime().evaluate(adapter: "const config=" + input + ";\n" + Self.adapter, environment: environment, network: network)
-        return try Self.mediaURL(from: raw)
+        return try Self.resolution(from: raw, relativeTo: page.url)
+    }
+
+    static func resolution(from raw: String, relativeTo page: URL) throws -> Resolution {
+        let url = try mediaURL(from: raw, relativeTo: page)
+        guard let value = (try? JSONSerialization.jsonObject(with: Data(raw.utf8))) as? [String: Any],
+              let route = (value["route"] as? String).flatMap(Resolution.Destination.init(rawValue:)) else {
+            throw ContractFailure(reason: .mediaRouteUnsupported, code: -1)
+        }
+        return Resolution(url: url, destination: route, type: value["type"] as? String,
+                          player: value["player"] as? String, code: value["code"] as? Int ?? -1)
     }
 
     /// Only fixed categories and bounded scalar diagnostics may reach normal logs or UI errors.
-    static func mediaURL(from raw: String) throws -> URL {
+    static func mediaURL(from raw: String, relativeTo page: URL? = nil) throws -> URL {
         guard let value = (try? JSONSerialization.jsonObject(with: Data(raw.utf8))) as? [String: Any] else { throw TVJavaScriptError.invalidResult }
         let code = value["code"] as? Int ?? -1
-        let stages: Set<String> = ["asset", "wasm", "go-runtime", "crypto", "sign", "rpc", "HTTP", "protobuf", "RPC status", "metadata", "outer-aes", "wasm-aes", "media-json", "media-url", "media"]
+        let stages: Set<String> = ["asset", "wasm", "go-runtime", "crypto", "sign", "rpc", "HTTP", "protobuf", "RPC status", "metadata", "outer-aes", "wasm-aes", "media-json", "media-url", "routing", "page", "media"]
         let stage = (value["stage"] as? String).flatMap { stages.contains($0) ? $0 : nil } ?? "unknown"
-        let url = (value["url"] as? String).flatMap { TVMediaDocument.webURL($0) }
+        let url = (value["url"] as? String).flatMap { TVMediaDocument.webURL($0, relativeTo: page) }
         let failure = (value["failure"] as? String).flatMap(FailureReason.init(rawValue:)) ??
-            (stage == "media" && url == nil ? .mediaURLInvalid : nil)
+            (["media", "page"].contains(stage) && url == nil ? .mediaURLInvalid : nil)
         TVTrace.log("AGE", "native-provider", "stage=\(stage) code=\(code) failure=\(failure?.rawValue ?? "none")")
         if let diagnostic = value["diagnostic"] as? [String: Any] {
             let types: Set<String> = ["notCalled", "string", "null", "undefined", "promise", "number", "object", "boolean", "function", "symbol", "bigint"]
@@ -196,8 +217,35 @@ struct TVAGEAdapter: Sendable {
     };
     """#
 
+    // Response validation/routing only. The pinned protobuf and existing decrypt/identity remain unchanged.
+    static let responseRouting = #"""
+    const AGEResponseRouting={
+      decode(bytes,age){
+        age.stage='protobuf';
+        if(!(bytes instanceof Uint8Array)||bytes.byteLength===0)age.fail('responseEmpty');
+        let message;try{message=ResponseData.decode(bytes)}catch{age.fail('protobufInvalid')}
+        if(message===null||typeof message!=='object'||Array.isArray(message))age.fail('protobufInvalid');
+        age.code=Number.isInteger(message.Code)?message.Code:-1;
+        // A15 handles Code 7 before inspecting Status; never decrypt or retry this response.
+        if(message.Code===7)age.fail('responseExpired');
+        if(message.Status!==1)age.fail('responseRejected');
+        if(!Number.isInteger(message.Code)||typeof message.Appkey!=='string'||typeof message.Version!=='string'||typeof message.Data!=='string')age.fail('responseInvalid');
+        return message;
+      },
+      route(info,url,isWap,age){
+        age.stage='routing';
+        let decoded;try{decoded=decodeURIComponent(url)}catch{age.fail('mediaURLDecodeFailed')}
+        if(typeof decoded!=='string'||decoded.length===0)age.fail('mediaURLMissing');
+        if(info.type==='url')return {stage:'page',route:'page',url:decoded,type:info.type,player:info.player};
+        if(info.player==='dplayer'||info.player==='h5'||(info.player==='h5player'&&isWap))
+          return {stage:'media',route:'media',url:decoded,type:info.type,player:info.player};
+        age.fail('mediaRouteUnsupported');
+      }
+    };
+    """#
+
     // Independently authored protocol orchestration. Remote signing functions remain in the pinned asset/WASM.
-    static let adapter = decryptionContract + "\n" + requestIdentity + #"""
+    static let adapter = decryptionContract + "\n" + requestIdentity + "\n" + responseRouting + #"""
 
     const age=new AGEProtocolContract();
     const note=name=>__tv_codec('stage',{name});
@@ -224,16 +272,17 @@ struct TVAGEAdapter: Sendable {
         'Content-Type':'application/x-protobuf','Accept':'application/x-protobuf','Video-Parse-Time':config.Time,
         'Video-Parse-Version':config.Version,'Video-Parse-Sign':signature,'Video-Parse-Ticket':config.Ticket},body:writer.finish()});
       note('rpc-http');if(!response.ok){age.code=response.status;return {stage:'HTTP'}};
-      age.stage='protobuf';const message=ResponseData.decode(new Uint8Array(await response.arrayBuffer()));age.code=message.Code??0;note('protobuf-decoded');
-      if(message.Status!==1)return {stage:'RPC status',code:message.Code};
+      age.stage='protobuf';const message=AGEResponseRouting.decode(new Uint8Array(await response.arrayBuffer()),age);note('protobuf-decoded');
       age.stage='metadata';
       const meta=message.Code===10?(document.querySelector('meta[http-equiv="Content-Type"]')?.id||'')+(document.querySelector('meta[name="viewport"]')?.id||''):'';
       const material=__tv_codec('md5',{text:String(message.Code)+(message.Code===10?meta.replace('viewport',''):'')+message.Appkey+message.Version});
       age.stage='outer-aes';const clear=__tv_codec('aesCBC',{hex:message.Data,material});
       const info=age.decryptPayload(clear);
       age.stage='media-url';
-      const url=decodeURIComponent(message.Code===10?age.cryptoString('hxm_decrypt',info.url):info.url);
-      note('media-decoded');return {stage:'media',url,type:info.type};
+      const url=message.Code===10?age.cryptoString('hxm_decrypt',info.url):info.url;
+      if(!url)age.fail('mediaURLMissing');
+      const result=AGEResponseRouting.route(info,url,Iswap,age);
+      note('media-decoded');return result;
     });
     """#
 }
