@@ -91,7 +91,7 @@ enum TVBrowserBootstrap {
         const finish=(value,error)=>{options.signal?.removeEventListener('abort',abort);error?reject(error):resolve(value)};
         requests.set(id,finish); options.signal?.addEventListener('abort',abort,{once:true});
         const bytes=bodyBytes(options.body);
-        __tv_request(JSON.stringify({id,url,method:options.method||'GET',headers:Object.fromEntries(new Headers(options.headers)),body:bytes?bytesToBase64(bytes):undefined,credentials:options.credentials||'same-origin',script}));
+        __tv_request(JSON.stringify({id,url,method:options.method||'GET',headers:Object.fromEntries(new Headers(options.headers)),body:bytes?bytesToBase64(bytes):undefined,credentials:options.credentials??'same-origin',redirect:options.redirect??'follow',referrer:options.referrer,referrerPolicy:options.referrerPolicy,script}));
       });
       globalThis.fetch=(input,options={})=>send(input,options);
       globalThis.__tv_loadReviewedScript=input=>send(input,{},true);

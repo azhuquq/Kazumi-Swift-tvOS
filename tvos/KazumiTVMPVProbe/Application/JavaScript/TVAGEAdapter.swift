@@ -6,6 +6,16 @@ import Fuzi
 struct TVAGEAdapter: Sendable {
     static let assetSHA256 = "17e4607113d655a299df52fb8d4e3456dd466ccaf74fc32b98f30d43f97bb7a3"
 
+    /// B3.9 reviewed A05 inline referrer setter; inspect data/hash only, never execute arbitrary page JS.
+    static func httpPolicy(pageURL: URL, assetURL: URL, inlineScripts: [String]) -> TVJavaScriptNetworkPolicy {
+        var policy = TVJavaScriptNetworkPolicy(origins: [TVJavaScriptNetworkPolicy.origin(pageURL), TVJavaScriptNetworkPolicy.origin(assetURL)])
+        policy.addSameOriginXHRHeader = true
+        if inlineScripts.contains(where: {
+            TVPageScriptPolicy.hash($0.trimmingCharacters(in: .whitespacesAndNewlines)) == "0b6a1e58f89b56ac3d49aeca85265a6ac56ad3605523408d14b833f04126f908"
+        }) { policy.documentReferrerPolicy = .noReferrer }
+        return policy
+    }
+
     enum FailureReason: String, Sendable {
         case wasmInitializationFailed, goRuntimeFailed
         case decryptFunctionMissing, decryptInputInvalid, decryptFunctionFailed
@@ -54,7 +64,8 @@ struct TVAGEAdapter: Sendable {
         var environment = TVBrowserEnvironment(url: page.url, html: page.text, userAgent: ua.isEmpty ? "Mozilla/5.0" : ua)
         environment.scriptSHA256 = [asset.absoluteString: Self.assetSHA256]
         environment.timeout = 30
-        let network = TVJavaScriptNetworkBridge(policy: TVJavaScriptNetworkPolicy(origins: [TVJavaScriptNetworkPolicy.origin(page.url), TVJavaScriptNetworkPolicy.origin(asset)]), cookies: cookies)
+        let policy = Self.httpPolicy(pageURL: page.url, assetURL: asset, inlineScripts: document.xpath("//script[not(@src)]").map(\.stringValue))
+        let network = TVJavaScriptNetworkBridge(policy: policy, cookies: cookies)
         let raw = try await TVJavaScriptRuntime().evaluate(adapter: "const config=" + input + ";\n" + Self.adapter, environment: environment, network: network)
         return try Self.mediaURL(from: raw)
     }

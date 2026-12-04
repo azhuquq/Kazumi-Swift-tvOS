@@ -116,7 +116,8 @@ final class TVCommonParserTests: XCTestCase {
     }
 
     func testNativeSourceResolverActuallyConsumesHLSCandidateAndHeaders() async throws {
-        let code = "fetch('/playlist').then(response=>response.text());"
+        // This fixture intentionally accepts the CDN's Set-Cookie after a cross-origin redirect.
+        let code = "fetch('/playlist',{credentials:'include'}).then(response=>response.text());"
         let html = Data("<html><body><script>\(code)</script></body></html>".utf8), body = Data(manifest.utf8), media = media
         StubProtocol.handler.withLock { handler in handler = { request in
             switch request.url!.path {

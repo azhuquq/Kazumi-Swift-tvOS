@@ -112,4 +112,207 @@ final class TVJavaScriptNetworkTests: XCTestCase {
         let rejected = try await TVJavaScriptMediaExtractor().extract(html: hostile, page: url, userAgent: "fixture", network: bridge())
         XCTAssertNil(rejected)
     }
+
+    private static func body(_ request: URLRequest) -> Data {
+        if let body = request.httpBody { return body }
+        guard let stream = request.httpBodyStream else { return Data() }
+        stream.open(); defer { stream.close() }
+        var result = Data(), bytes = [UInt8](repeating: 0, count: 1024)
+        while result.count < 65536 {
+            let count = stream.read(&bytes, maxLength: bytes.count)
+            if count <= 0 { break }; result.append(contentsOf: bytes.prefix(count))
+        }
+        return result
+    }
+
+    func testCredentialsRemainScopedAcrossRedirects() async throws {
+        let destination = URL(string: "https://cdn.example/final")!
+        for mode in [TVJavaScriptHTTPContext.Credentials.sameOrigin, .include, .omit] {
+            let network = bridge()
+            network.cookies.capture(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: ["Set-Cookie": "page_fixture=only; Path=/; Secure"])!)
+            network.cookies.capture(HTTPURLResponse(url: destination, statusCode: 200, httpVersion: nil, headerFields: ["Set-Cookie": "cdn_fixture=only; Path=/; Secure"])!)
+            StubProtocol.handler.withLock { $0 = { request in
+                if request.url?.host == "page.example" {
+                    XCTAssertEqual(request.value(forHTTPHeaderField: "Cookie"), mode == .omit ? nil : "page_fixture=only")
+                    return .redirect(destination, ["Set-Cookie": "redirect_fixture=only; Path=/; Secure"])
+                }
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Cookie"), mode == .include ? "cdn_fixture=only" : nil)
+                for name in ["Authorization", "X-Token", "Video-Parse-Ticket", "Video-Parse-Sign"] { XCTAssertNil(request.value(forHTTPHeaderField: name)) }
+                return .response(200, ["Set-Cookie": "final_fixture=only; Path=/; Secure"], Data("ok".utf8))
+            } }
+            let result = try await network.request(url, headers: ["Authorization": "Bearer fixture-only", "X-Token": "fixture-only", "Video-Parse-Ticket": "fixture-only", "Video-Parse-Sign": "fixture-only"],
+                context: TVJavaScriptHTTPContext(pageURL: url, credentials: mode, referrer: url))
+            XCTAssertEqual(result.url, destination); XCTAssertTrue(result.redirected)
+            XCTAssertEqual(network.cookies.header(for: url).contains("redirect_fixture"), mode != .omit)
+            XCTAssertEqual(network.cookies.header(for: destination).contains("final_fixture"), mode == .include)
+        }
+    }
+
+    func testFetchCredentialsAndXHRWithCredentials() async throws {
+        let network = bridge(), destination = URL(string: "https://cdn.example/")!
+        network.cookies.capture(HTTPURLResponse(url: destination, statusCode: 200, httpVersion: nil, headerFields: ["Set-Cookie": "fixture=only; Path=/; Secure"])!)
+        StubProtocol.handler.withLock { $0 = { request in
+            let include = ["/include", "/xhr-include"].contains(request.url!.path)
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Cookie"), include ? "fixture=only" : nil)
+            XCTAssertEqual(request.value(forHTTPHeaderField: "User-Agent"), "HTTP-context-fixture")
+            return .response(200, [:], Data("ok".utf8))
+        } }
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: """
+            for(const credentials of ['same-origin','include','omit'])await (await fetch('https://cdn.example/'+credentials,{credentials})).text();
+            for(const include of [false,true])await new Promise((resolve,reject)=>{
+              const xhr=new XMLHttpRequest();xhr.open('GET','https://cdn.example/xhr-'+(include?'include':'default'));
+              xhr.withCredentials=include;xhr.onload=resolve;xhr.onerror=reject;xhr.send();
+            });
+            return 'ok';
+            """, environment: TVBrowserEnvironment(url: url, userAgent: "HTTP-context-fixture"), network: network)
+        XCTAssertEqual(raw, "\"ok\"")
+    }
+
+    func testSameOriginCredentialsStayDisabledAfterCrossOriginHop() async throws {
+        let network = bridge()
+        network.cookies.capture(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: ["Set-Cookie": "fixture=only; Path=/; Secure"])!)
+        StubProtocol.handler.withLock { $0 = { request in
+            switch request.url!.path {
+            case "/play":
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Cookie"), "fixture=only")
+                return .redirect(URL(string: "https://cdn.example/out")!, [:])
+            case "/out":
+                XCTAssertNil(request.value(forHTTPHeaderField: "Cookie"))
+                return .redirect(URL(string: "https://page.example/back")!, [:])
+            default:
+                XCTAssertNil(request.value(forHTTPHeaderField: "Cookie"))
+                return .response(200, ["Set-Cookie": "must_not_capture=only; Path=/; Secure"], Data("ok".utf8))
+            }
+        } }
+        _ = try await network.request(url, context: TVJavaScriptHTTPContext(pageURL: url, referrer: url))
+        XCTAssertFalse(network.cookies.header(for: url).contains("must_not_capture"))
+    }
+
+    func testRedirectStatusNormalizesMethodAndPreservesBodyWhenRequired() async throws {
+        for status in [301, 302, 303, 307, 308] {
+            let keepBody = status == 307 || status == 308
+            let payload = Data("synthetic-protobuf-body".utf8)
+            StubProtocol.handler.withLock { $0 = { request in
+                if request.url?.path == "/play" { return .redirect(URL(string: "https://page.example/final")!, ["Set-Cookie": "redirect_fixture=only; Path=/; Secure"], status: status) }
+                XCTAssertEqual(request.httpMethod, keepBody ? "POST" : "GET")
+                XCTAssertEqual(TVJavaScriptNetworkTests.body(request), keepBody ? payload : Data())
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Content-Type"), keepBody ? "application/x-protobuf" : nil)
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer fixture-only")
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Cookie"), "redirect_fixture=only")
+                return .response(200, [:], Data("ok".utf8))
+            } }
+            let response = try await bridge().request(url, method: "POST", headers: ["Content-Type": "application/x-protobuf", "Authorization": "Bearer fixture-only"], body: payload)
+            XCTAssertEqual(response.url.path, "/final"); XCTAssertTrue(response.redirected)
+        }
+    }
+
+    func testFetchRedirectPoliciesFailClosed() async throws {
+        StubProtocol.handler.withLock { $0 = { request in
+            XCTAssertEqual(request.url?.path, "/error", "Neither final target nor manual request may be fetched")
+            return .redirect(URL(string: "https://page.example/final")!, [:])
+        } }
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: """
+            const result=[];
+            for(const redirect of ['error','manual']){
+              try{await fetch('/'+redirect,{redirect});result.push('bad')}catch{result.push('blocked')}
+            }
+            return result;
+            """, environment: TVBrowserEnvironment(url: url), network: bridge())
+        XCTAssertEqual(raw, "[\"blocked\",\"blocked\"]")
+    }
+
+    func testReferrerOptionsAndRedirectPolicy() async throws {
+        let page = URL(string: "https://page.example/dir/page?fixture=only#not-a-header")!
+        StubProtocol.handler.withLock { $0 = { request in
+            switch request.url!.path {
+            case "/default", "/redirect": XCTAssertEqual(request.value(forHTTPHeaderField: "Referer"), "https://page.example/dir/page?fixture=only")
+            case "/origin", "/cross": XCTAssertEqual(request.value(forHTTPHeaderField: "Referer"), "https://page.example/")
+            case "/none", "/empty", "/final", "/downgrade": XCTAssertNil(request.value(forHTTPHeaderField: "Referer"))
+            default: XCTFail("Unexpected or spoofed referrer request")
+            }
+            // Do not manufacture a WebKit Origin value without a supported browser request mode.
+            XCTAssertNil(request.value(forHTTPHeaderField: "Origin"))
+            if request.url?.path == "/redirect" { return .redirect(URL(string: "https://page.example/final")!, ["Referrer-Policy": "no-referrer"]) }
+            return .response(200, [:], Data("ok".utf8))
+        } }
+        var policy = TVJavaScriptNetworkPolicy(origins: ["https://page.example:443", "https://cdn.example:443", "http://cdn.example:80"])
+        policy.maximumRequests = 16
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: """
+            await fetch('/default');await fetch('/none',{referrerPolicy:'no-referrer'});await fetch('/empty',{referrer:''});
+            await fetch('/origin',{referrerPolicy:'origin'});await fetch('https://cdn.example/cross');await fetch('http://cdn.example/downgrade');
+            let spoofed=false;try{await fetch('/spoofed',{referrer:'https://other.example/page'})}catch{spoofed=true}
+            const response=await fetch('/redirect');return {spoofed,url:response.url,redirected:response.redirected};
+            """, environment: TVBrowserEnvironment(url: page), network: bridge(policy: policy))
+        let result = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        XCTAssertEqual(result["spoofed"] as? Bool, true)
+        XCTAssertEqual(result["url"] as? String, "https://page.example/final")
+        XCTAssertEqual(result["redirected"] as? Bool, true)
+    }
+
+    func testAGEReviewedHTTPProfileAndProtocolHeaders() async throws {
+        // Reviewed B3.9 source text is data for a hash check; this setter is never executed.
+        let reviewed = "(function() {\n\t\t\tvar meta = document.createElement('meta');\n\t\t\tmeta.name = \"referrer\";\n\t\t\tmeta.content = \"no-referrer\";\n\t\t\tdocument.getElementsByTagName('head')[0].appendChild(meta);\n\t\t})();"
+        let asset = URL(string: "https://cdn.example/reviewed.js")!
+        let policy = TVAGEAdapter.httpPolicy(pageURL: url, assetURL: asset, inlineScripts: [reviewed])
+        XCTAssertEqual(policy.documentReferrerPolicy, .noReferrer)
+        XCTAssertNil(TVAGEAdapter.httpPolicy(pageURL: url, assetURL: asset, inlineScripts: [reviewed + "/* changed */"]).documentReferrerPolicy)
+        StubProtocol.handler.withLock { $0 = { request in
+            let same = request.url?.host == "page.example"
+            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Requested-With"), same ? "XMLHttpRequest" : nil)
+            XCTAssertNil(request.value(forHTTPHeaderField: "Referer"))
+            XCTAssertEqual(request.value(forHTTPHeaderField: "User-Agent"), "AGE-HTTP-fixture")
+            if same {
+                for name in ["Content-Type", "Accept"] { XCTAssertEqual(request.value(forHTTPHeaderField: name), "application/x-protobuf") }
+                for name in ["Video-Parse-Time", "Video-Parse-Version", "Video-Parse-Sign", "Video-Parse-Ticket"] { XCTAssertEqual(request.value(forHTTPHeaderField: name), "fixture-only") }
+            } else { XCTAssertNil(request.value(forHTTPHeaderField: "Video-Parse-Ticket")) }
+            return .response(200, ["Content-Type": "application/octet-stream"], Data([1, 2, 3]))
+        } }
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: """
+            await fetch('/synthetic-rpc',{method:'POST',headers:{'Content-Type':'application/x-protobuf','Accept':'application/x-protobuf',
+              'Video-Parse-Time':'fixture-only','Video-Parse-Version':'fixture-only','Video-Parse-Sign':'fixture-only','Video-Parse-Ticket':'fixture-only'},body:new Uint8Array([4,5,6])});
+            await fetch('https://cdn.example/asset');return true;
+            """, environment: TVBrowserEnvironment(url: url, userAgent: "AGE-HTTP-fixture"), network: bridge(policy: policy))
+        XCTAssertEqual(raw, "true")
+    }
+
+    func testHttpOnlyCookieMetadataAndScope() async throws {
+        let network = bridge()
+        StubProtocol.handler.withLock { $0 = { _ in .response(200, ["Set-Cookie": "http_only_fixture=only; Domain=page.example; Path=/private; Secure; HttpOnly; SameSite=Strict"], Data("ok".utf8)) } }
+        let raw = try await TVJavaScriptRuntime().evaluate(adapter: "const response=await fetch('/set');return {hidden:!response.headers.has('set-cookie'),cookieAPI:typeof document.cookie};",
+            environment: TVBrowserEnvironment(url: url), network: network)
+        let result = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
+        XCTAssertEqual(result["hidden"] as? Bool, true)
+        XCTAssertEqual(result["cookieAPI"] as? String, "undefined")
+        let cookie = try XCTUnwrap(network.cookies.storage.cookies?.first(where: { $0.name == "http_only_fixture" }))
+        XCTAssertTrue(cookie.isHTTPOnly); XCTAssertTrue(cookie.isSecure)
+        XCTAssertNotNil(cookie.sameSitePolicy, "Metadata preservation is not browser SameSite enforcement")
+        XCTAssertTrue(network.cookies.header(for: URL(string: "https://page.example/private/a")!).contains("http_only_fixture"))
+        for value in ["https://other.example/private/a", "https://page.example/public", "http://page.example/private/a"] {
+            XCTAssertEqual(network.cookies.header(for: URL(string: value)!), "")
+        }
+        network.cookies.capture(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: ["Set-Cookie": "expired_fixture=only; Expires=Wed, 01 Jan 2020 00:00:00 GMT; Path=/"])!)
+        XCTAssertFalse(network.cookies.header(for: url).contains("expired_fixture"))
+    }
+
+    func testInitialReferrerReductionCannotBeUndoneByRedirect() async throws {
+        let page = URL(string: "https://page.example/private/page?fixture=only#fragment")!
+        let origin = "https://page.example/"
+        let cases: [(URL, TVJavaScriptHTTPContext.ReferrerPolicy, String?)] = [
+            (URL(string: "https://cdn.example/start")!, .strictOriginWhenCrossOrigin, origin),
+            (URL(string: "https://page.example/start")!, .origin, origin),
+            (URL(string: "https://page.example/start")!, .noReferrer, nil)
+        ]
+        for (initial, policy, expected) in cases {
+            StubProtocol.handler.withLock { $0 = { request in
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Referer"), expected)
+                if request.url?.path == "/start" {
+                    // Even a later weaker policy cannot reconstruct information already removed.
+                    return .redirect(URL(string: "https://page.example/final")!, ["Referrer-Policy": "unsafe-url"])
+                }
+                return .response(200, [:], Data("ok".utf8))
+            } }
+            let result = try await bridge().request(initial, context: TVJavaScriptHTTPContext(pageURL: page, referrer: page, referrerPolicy: policy))
+            XCTAssertEqual(result.url.path, "/final")
+        }
+    }
 }

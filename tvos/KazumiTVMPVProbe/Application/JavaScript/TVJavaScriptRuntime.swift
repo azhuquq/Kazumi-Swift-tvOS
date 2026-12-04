@@ -204,14 +204,32 @@ final class TVJavaScriptContext: @unchecked Sendable {
         if !same { headers = headers.filter { ["accept", "accept-language", "content-type"].contains($0.key.lowercased()) } }
         for (key, value) in environment.headers where same || ["user-agent", "accept"].contains(key.lowercased()) { headers[key] = value }
         headers["User-Agent"] = environment.userAgent
-        if same { headers["Referer"] = environment.url.absoluteString }
         let fields = headers
         let method = args["method"] as? String ?? "GET"
         let body = (args["body"] as? String).flatMap { Data(base64Encoded: $0) }
-        let credentials = (args["credentials"] as? String) != "omit" && ((args["credentials"] as? String) == "include" || same)
+        guard let credentials = TVJavaScriptHTTPContext.Credentials(rawValue: args["credentials"] as? String ?? "same-origin"),
+              let redirect = TVJavaScriptHTTPContext.Redirect(rawValue: args["redirect"] as? String ?? "follow") else {
+            reply(id, value: ["error": "invalid request context"]); return
+        }
+        let rawPolicy = args["referrerPolicy"] as? String ?? ""
+        guard let referrerPolicy = rawPolicy.isEmpty ? (network.policy.documentReferrerPolicy ?? .strictOriginWhenCrossOrigin) :
+            TVJavaScriptHTTPContext.ReferrerPolicy(rawValue: rawPolicy) else {
+            reply(id, value: ["error": "invalid referrer policy"]); return
+        }
+        let rawReferrer = args["referrer"] as? String ?? "about:client"
+        var referrer: URL? = rawReferrer.isEmpty ? nil : environment.url
+        if !rawReferrer.isEmpty && rawReferrer != "about:client" {
+            guard let url = URL(string: rawReferrer, relativeTo: environment.url)?.absoluteURL,
+                  TVJavaScriptNetworkPolicy.origin(url) == TVJavaScriptNetworkPolicy.origin(environment.url) else {
+                reply(id, value: ["error": "referrer must belong to the initiating origin"]); return
+            }
+            referrer = url
+        }
+        let httpContext = TVJavaScriptHTTPContext(pageURL: environment.url, credentials: credentials, redirect: redirect,
+                                                 referrer: referrer, referrerPolicy: referrerPolicy)
         tasks[id] = Task { [weak self, network] in
             do {
-                let response = try await network.request(url, method: method, headers: fields, body: body, credentials: credentials)
+                let response = try await network.request(url, method: method, headers: fields, body: body, context: httpContext)
                 guard let self else { return }
                 self.queue.async { [weak self] in
                     guard let self, !self.result.finished else { return }
@@ -224,7 +242,7 @@ final class TVJavaScriptContext: @unchecked Sendable {
                         self.context?.evaluateScript(response.text, withSourceURL: URL(string: "https://reviewed-script.invalid/"))
                     }
                     var metadata: [String: Any] = ["status": response.status, "url": response.url.absoluteString,
-                                                  "headers": response.headers, "body": response.data.base64EncodedString()]
+                                                  "headers": response.headers, "body": response.data.base64EncodedString(), "redirected": response.redirected]
                     if let proof = self.observation?.register(response) { metadata["proof"] = proof.uuidString }
                     self.reply(id, value: metadata)
                 }
